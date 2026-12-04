@@ -1,0 +1,4 @@
+P5Current Channelp:2B {CHANNEL}P
+{IF MODERATOR}You are the moderator of this channel
+{ELSE}{IF MODERATOR > 0}The moderator of this channel is: B7{MODERATOR}
+P{ENDIF}{ENDIF}

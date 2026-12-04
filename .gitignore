@@ -9,6 +9,7 @@
 # Machine-local state and credentials.
 .pa-local/
 vnc-password.txt
+environment.json
 *.log
 *.tmp
 .DS_Store

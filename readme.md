@@ -13,21 +13,19 @@ deployment.
 
 | Path | Contents |
 |------|----------|
-| `release/` | Destination for the expanded, fork-preserving Redux distribution |
-| `environment/` | Environment component inventory and setup packaging plan |
+| `release/` | Expanded Redux distribution with resource forks and a verification manifest |
+| `environment/` | Portable Windows launcher, service and watchdog setup |
 | `running-your-bbs.md` | The operator's guide |
 
 ## Downloads
 
-The Redux v1.1 release is being prepared. The download plan is:
+- **[Public Address Redux v1.1](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1):** `publicAddress-redux-v1.1.sit`, for installation in an existing Mac OS 9 guest.
+- **[QEMU environment v1.1](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/qemu-v1.1):** `publicAddress-qemu-v1.1.zip`, a clean prepared disk with matching launch and service scripts.
 
-- **BBS release:** `publicAddress-redux-v1.1.sit`, for installation in an existing Mac OS 9 guest.
-- **Separate environment release:** a prepared QEMU image, with its matching launcher and setup files.
-
-Neither release artifact has been published yet. The QEMU image will be a
-release attachment, not a file committed under `environment/`. The expanded
-BBS tree and portable environment installers will be added as they are prepared
-and tested. See the [environment inventory](environment/readme.md) for their status.
+Both downloads include SHA-256 checksums. The QEMU disk is a release attachment;
+it is not committed to Git. Keep the downloaded template untouched and run a
+working copy. The [environment instructions](environment/readme.md) cover local
+paths, VNC credentials and automatic startup.
 
 ## Working on the Code
 

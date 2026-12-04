@@ -1,0 +1,6 @@
+release/manifest.json text eol=lf
+*.ps1 text eol=crlf
+*.md text eol=lf
+*.py text eol=lf
+# Override extension rules: preserve every archived data/resource fork byte.
+release/files/** -text

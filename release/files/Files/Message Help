@@ -1,0 +1,12 @@
+
+
+<return> Next Message
+N Next New Message
+- previous Message
+= Re-read Message
+? This Menu
+P Post Message
+R Reply To Message
+D Delete Message{IF THREADING}
+T - Change Thread{ENDIF}
+Q Quit

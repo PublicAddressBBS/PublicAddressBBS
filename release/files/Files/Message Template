@@ -1,0 +1,13 @@
+{IF # > 0}PX5BSubj:P {SUBJECT}
+X5BFrom:P {FROM}{IF FROMNUM > 0} #{FROMNUM}{ENDIF}
+X5BTo  :P {TO}{IF TONUM > 0} #{TONUM}{ENDIF}
+X5BDate:P {DATE}
+B{space=screenwidth-1}{truncate=true}{_______________________________________________________________________________________________________________________________________________________________________________________________}{space=0}{truncate=false}P
+
+{MESSAGE}
+PB{space=screenwidth-1}{truncate=true}{_______________________________________________________________________________________________________________________________________________________________________________________________}{space=0}{truncate=false}P
+
+X5BMessage #:P {NUMBER} X5BofP {NUMMESSAGES}{ELSE}
+
+{IF NUMMESSAGES > 0}Not currently positioned at a message.{ELSE}There are no messages here.{ENDIF}
+{ENDIF}

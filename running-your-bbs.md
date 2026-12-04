@@ -8,11 +8,8 @@ This guide uses Windows for QEMU, remote access and development. Public Address
 runs inside Mac OS 9. You do not need the compiler to run a packaged BBS; the
 build environment comes later, when you want to change its modules.
 
-**Release preparation:** this is the setup guide for the planned Redux v1.1
-package. The fresh image, Redux StuffIt archive and portable service installer
-are still being prepared. Existing build and receiver commands below work in
-[the source repository](https://github.com/PublicAddressBBS/PublicAddressBBS-source) today. The service section describes the tested setup
-that will be packaged under `environment/`.
+This guide accompanies Public Address Redux v1.1. The BBS archive and prepared
+QEMU environment have separate downloads; both use the same maintained modules.
 
 ## On This Page
 
@@ -29,18 +26,18 @@ that will be packaged under `environment/`.
 
 ### Choose Your Starting Point
 
-The release plan has two downloads, published separately:
+Choose one of the two downloads:
 
 | Download | Use it when |
 |----------|-------------|
-| `publicAddress-redux-v1.1.sit` | You already have a working Mac OS 9 installation and want to add the BBS. |
-| Prepared QEMU environment, in its own release | You want to start with the guest, BBS folders and receivers already set up. |
+| [publicAddress-redux-v1.1.sit](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1) | You already have a working Mac OS 9 installation and want to add the BBS. |
+| [publicAddress-qemu-v1.1.zip](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/qemu-v1.1) | You want to start with the guest, BBS folders and receivers already set up. |
 
-The QEMU disk will be a release attachment, not a file in `environment/` or in
-Git history. Its release notes will identify the matching BBS release. Keep an
+The QEMU disk is a release attachment, not a file in `environment/` or in
+Git history. Its release notes identify the matching BBS release. Keep an
 untouched copy of the downloaded image and work from a separate copy.
 
-The planned distribution repository looks like this:
+The distribution repository looks like this:
 
 ```text
 release/                 Expanded BBS distribution, matching the StuffIt archive
@@ -53,9 +50,9 @@ running-your-bbs.md      This guide
 The Pascal source and compiler tools remain in the development repository.
 The release tree is for installing and running the board. Classic Mac files
 need their resource forks and Finder information: use the StuffIt archive for
-installation. The expanded release tree's fork-preserving representation will
-be specified when the release is assembled; a plain Windows file copy is not
-a substitute for unpacking the archive on the Mac.
+installation. The expanded tree pairs data files with AppleDouble `._` files
+and a verification manifest; see [release/](release/readme.md). A plain Windows
+file copy is not a substitute for unpacking the archive on the Mac.
 
 ### Install into Your Own Guest
 
@@ -94,19 +91,17 @@ PublicAddress:
 Prod is the board your callers use. Dev is where you try changes first. Start
 with the same software in both, then configure their listening ports separately.
 
-Until the Redux archive is published, the source repository includes the
-original `archives/PA-BBSv1.0b4d6.sit`. That is the preservation baseline, not
-the forthcoming Redux archive with the maintained modules and updated splash.
-
 ### Starting from the Prepared Image
 
-When the environment release is available, use its matching launcher and disk
-image. The intended image already has the Prod and Dev folders above, the Redux
-application, and both deployment receivers. Change the VNC password and set up
-your own BBS identity and accounts before inviting callers.
+Expand the environment ZIP into a working directory. Keep a separate untouched
+copy of its disk. The image has the Prod and Dev folders above, the Redux
+application, and both deployment receivers. Install QEMU for Windows, then use
+the [environment setup](environment/readme.md) to point the launcher at your
+working disk and generate your own VNC password. Set up your BBS identity and
+accounts before inviting callers.
 
-Prod will start with Mac OS 9. Dev will be started manually. Neither deployment
-receiver will run at startup.
+Prod starts with Mac OS 9. Start Dev manually. Neither deployment receiver
+runs at startup.
 
 ## Configuring Public Address
 
@@ -153,9 +148,14 @@ List** to manage accounts. Check your board's name, sysop identity, new-user
 access and call limits. A clean release must not carry somebody else's users
 or passwords.
 
-Create and verify your own account using the guest's local logon and user
-management tools. Check its access explicitly; do not assume that a particular
-name automatically makes an account a sysop.
+At the Telnet `USERNAME` prompt, enter `NEW` to register your first caller.
+Complete the registration form, select ANSI if your terminal supports it, and
+set and verify a password. A clean installation assigns this caller user
+number 1. Prod and Dev have separate accounts; register in each copy.
+
+Use the guest's **Sysop > User List** to check your account's access and set
+the privileges you want. Do not assume that a particular name or user number
+automatically makes an account a sysop.
 
 ### Make Your First Call
 
@@ -195,10 +195,24 @@ The tested arrangement uses a Windows service named **PublicAddressVM**, with
 WinSW supervising QEMU. It runs automatically and uses `-display none`, so no
 QEMU desktop window needs to stay open. VNC still provides the Mac screen.
 
-The portable installer is a release-preparation item; the current local setup
-script contains machine-specific paths. Before it is distributed, the installer
-must accept the QEMU location, disk location, working directory and private
-port/password settings. See [the environment inventory](environment/readme.md).
+Prepare your working disk with the portable setup script:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\environment\New-Environment.ps1 -DiskPath 'D:\BBS\disk-0.qcow2' -DesktopShortcut
+```
+
+It writes local configuration and a new VNC password under
+`%LOCALAPPDATA%\PublicAddressVM`. After checking manual startup, shut down the
+Mac and run the following in an administrator PowerShell window:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\PublicAddressVM\Install-Service.ps1" -Enable
+```
+
+The watchdog starts paused. Verify Prod autostart and a Telnet connection,
+then remove `%ProgramData%\PublicAddressVM\maintenance`. See
+[the environment instructions](environment/readme.md) for custom paths,
+separate instances and the individual scripts.
 
 The service and desktop launcher must agree on these settings:
 
@@ -220,7 +234,7 @@ service is using it.
 
 ### Add the Watchdog
 
-The **Public Address BBS Watchdog** scheduled task runs as SYSTEM at startup
+The **PublicAddressVM Watchdog** scheduled task runs as SYSTEM at startup
 and every minute. Its protected PowerShell script lives under
 `C:\Program Files\PublicAddressVM`. State and logs live under
 `C:\ProgramData\PublicAddressVM`.
@@ -242,7 +256,7 @@ interrupts Dev and any active callers. There is no resident guest API in this
 setup that restarts just the BBS. Deployment receivers are separate tools and
 must stay out of Startup Items.
 
-The installer should leave recovery paused for its first acceptance test. Once
+The installer leaves recovery paused for its first acceptance test. Once
 normal startup works, enable monitoring and test both a missing QEMU process
 and a stopped Prod application. Verify the login prompt after recovery, not
 just the Windows service's Running status.
@@ -259,8 +273,8 @@ the automatic disk check itself. It is not a separate switch for hiding the
 confirmation. Disk First Aid remains available for manual checks.
 
 If you keep automatic checks enabled, plan for manual intervention after an
-improper shutdown. The prepared environment will document its selected setting
-in its release notes. Always shut down normally for planned maintenance.
+improper shutdown. The prepared environment has automatic disk checks disabled.
+Always shut down normally for planned maintenance.
 
 ### Pause for Maintenance
 
@@ -316,7 +330,7 @@ controls the guest display; it does not replace a caller's Telnet connection.
 
 For mouse alignment, the tested guest uses **USB Tablet INIT pre-release 5**
 and QEMU's `-device usb-tablet` with `-machine mac99`. The tested configuration
-does not use `via=pmu`. The prepared image will include the matching extension;
+does not use `via=pmu`. The prepared image includes the matching extension;
 when building your own image, install it in **System Folder:Extensions** and
 perform a cold boot before checking pointer alignment.
 

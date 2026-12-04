@@ -1,59 +1,112 @@
-# Public Address Environment
+# Running the Mac
 
-This directory is the planned home for the files that run and maintain a
-Public Address guest. The operating guide is [Running Your BBS](../running-your-bbs.md).
+These scripts run the Public Address guest on Windows. Keep the downloaded
+template untouched and point the scripts at a working copy. The disk belongs
+to the separate environment release, not this repository.
 
-The prepared QEMU image will be attached to a separate environment release.
-It does not belong in this directory or in Git history. The BBS release will
-carry `publicAddress-redux-v1.1.sit` as its own attachment.
+Install QEMU for Windows, then run from this repository:
 
-## Component Inventory
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\environment\New-Environment.ps1 -DiskPath 'D:\BBS\disk-0.qcow2' -DesktopShortcut
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\PublicAddressVM\Start-VM.ps1"
+```
 
-| Component | Purpose | Current location/status |
-|-----------|---------|-------------------------|
-| Desktop launcher | Start the working guest with a visible QEMU window | Tested local setup; portable packaging pending |
-| WinSW service configuration and installer | Run QEMU as `PublicAddressVM`, automatically and headless | Tested local setup; paths must be parameterized before distribution |
-| `Watch-BBS.ps1` | Check QEMU and Prod; recover after process failure or three failed BBS checks | Tested locally under `.pa-local/vm-startup`; not yet packaged here |
-| `Install-Watchdog.ps1` | Install the protected script and SYSTEM scheduled task | Local installer; depends on the existing service and staged configuration |
-| Receiver source | Guest deployment checks, transfer, backups and acknowledgements | `cross-build/guest/PA Module Receiver.applescript` in the development repository |
-| Receiver setup generator | Generate matching Dev and Prod sources and optional setup web page | `cross-build/Prepare-Guest.ps1` in the development repository |
-| Saved receiver applications | Ready-to-launch Dev and Prod guest applications | To be included in the clean guest; launch manually, never at startup |
-| VNC configuration | Private guest console with a per-installation password | Tested with QEMU VNC and Remote Desktop Manager; portable setup pending |
-| USB Tablet INIT | Match the guest pointer to the VNC pointer | Tested pre-release 5; include provenance and installation instructions when packaged |
+Use `-QemuPath` if QEMU is not under `C:\Program Files\qemu`. Configuration
+goes in `%LOCALAPPDATA%\PublicAddressVM`. Setup generates a private VNC password
+in `vnc-password.txt` there. It does not copy the disk or start a service.
 
-This inventory does not mean the installers have already been shipped. The
-current implementation works on the reference Windows machine. The next
-packaging step is to remove personal paths and secrets, expose installation
-settings, and verify installation on a clean Windows setup.
+| Script | Job |
+|--------|-----|
+| `New-Environment.ps1` | Validate paths and ports, generate local configuration and credentials, optionally create a desktop shortcut. |
+| `Environment.ps1` | Read configuration and assemble the shared QEMU command line. |
+| `Start-VM.ps1` | Start the guest with a screen, or use `-Headless` and VNC. |
+| `Install-Service.ps1` | Install a protected WinSW service and SYSTEM watchdog task. Requires administrator rights. |
+| `Watch-BBS.ps1` | Check QEMU and the Prod login prompt, then recover failed guests. |
+| `Verify-Release.py` | Check the expanded release against its fork and Finder metadata manifest. |
+| `receivers/*.bin` | Native MacBinary applets for manual Dev and Prod deployment. Expand on the Mac. |
 
-## Settings the Environment Must Carry
+## Ports and separate instances
 
-- QEMU executable, working directory and working disk image path.
-- Prod forwarding: Windows 2323 to guest 23; Dev forwarding: Windows 5555 to guest 5555.
-- Private VNC 5901 and QMP 49179 listeners.
-- A locally generated VNC password, excluded from downloads and Git.
-- Service startup and watchdog maintenance controls.
-- Prod Startup Items alias; Dev and receivers remain manual.
-- The documented automatic disk-check policy for unattended recovery.
+Defaults: Prod `2323`, Dev `5555`, VNC `5901`, QMP `49179`, all on localhost.
+`-TelnetAddress 0.0.0.0` exposes **Prod only** on other interfaces; configure
+the firewall before admitting callers. Dev, VNC and QMP remain private.
+Use a VPN or SSH tunnel for remote console access.
 
-The guest layout is `Desktop:PublicAddress:Prod:` and
-`Desktop:PublicAddress:Dev:`. A clean template must contain no existing caller
-accounts, private mail, site passwords or personal logs. Fresh-account setup
-and empty message-base behavior must be tested before publishing it.
+For another instance, supply `-ServiceName`, `-OutputDirectory`, `-ProdPort`,
+`-DevPort`, `-VncPort`, and `-QmpPort`. Give it a separate working disk and four
+unused ports. Guest sockets stay at Prod 23 and Dev 5555.
 
-## Release Preparation
+The local `environment.json` holds these settings. The service uses a protected
+copy under `%ProgramFiles%\<ServiceName>`. Change its configuration and XML
+command line together while stopped; changing the launcher copy alone does
+not update an installed service.
 
-1. Build a fresh working guest and install the maintained Redux application and modules.
-2. Create separate Prod and Dev installations, configure their ports and add the receivers.
-3. Set up Prod startup, the tablet extension and the chosen disk-check policy.
-4. Verify terminal login, VNC, deployment and both watchdog recovery cases.
-5. Package the fork-preserving BBS tree as `publicAddress-redux-v1.1.sit`, copy
-   it to Windows and verify the copied archive before removing its temporary
-   guest copy. Keep the installed BBS folders.
-6. Populate `release/` with a documented, fork-preserving expanded representation
-   of that same archive. Record checksums and test extraction on a clean guest.
-7. Publish the BBS archive with the BBS release. Publish the prepared QEMU image
-   through a separate environment release identifying the compatible BBS version.
+## Install the service
 
-These are preparation steps for the forthcoming release. Creating this guide
-does not modify the running guest, build a new image, or publish either archive.
+Finish account setup and check both BBS installations. Shut down the Mac before
+switching from the desktop launcher to the service. In administrator PowerShell:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\PublicAddressVM\Install-Service.ps1" -Enable
+```
+
+Without `-Enable`, the service is installed disabled. With it, the service
+starts immediately and at Windows boot. Existing services and tasks are never
+overwritten. The installer downloads [WinSW 2.12.0](https://github.com/winsw/winsw/releases/tag/v2.12.0)
+and verifies its pinned SHA-256.
+
+The watchdog starts **paused**. Check VNC, Telnet and Prod autostart, then resume:
+
+```powershell
+Remove-Item -LiteralPath "$env:ProgramData\PublicAddressVM\maintenance"
+```
+
+Create that marker again before planned maintenance. The task runs at boot
+and once a minute. A missing QEMU process triggers recovery. Three failed BBS
+checks after a three-minute boot grace period trigger a powerdown request and
+service restart. It requires the real `USERNAME` prompt; an open TCP socket
+does not establish health. A three-minute cooldown prevents restart loops.
+An unrelated VM does not suppress this instance's recovery.
+
+State and logs are in `%ProgramData%\PublicAddressVM`. Substitute your service
+name when using another instance.
+
+## Deploying modules
+
+Compiler and receiver source live in
+[PublicAddressBBS-source](https://github.com/PublicAddressBBS/PublicAddressBBS-source).
+Start the Windows deployment listener first, then manually launch the matching
+guest receiver. Receivers never belong in Startup Items.
+
+The prepared guest already has both applets. For your own guest, transfer
+`receivers/PA Module Receiver.bin` and `receivers/PA Prod Receiver.bin`, expand
+them with StuffIt Expander and keep the resulting applications on the desktop.
+These use QEMU's host address `10.0.2.2`, Dev broker 18082 and Prod broker 18083.
+For a different host or broker port, use `Prepare-Guest.ps1` in the source
+repository to generate and compile matching receiver source.
+
+The build/deploy wrapper holds a maintenance lease for `PublicAddressVM`.
+For another instance, set `watchdogDirectory` in each applicable source target
+to its runtime directory, such as `%ProgramData%\PAReduxTest`. Environment
+variables are expanded. The lease releases even after a deployment error.
+
+See [Running Your BBS](../running-your-bbs.md) for installation and operation.
+
+## Guest pointer driver
+
+The prepared guest uses [USB Tablet INIT pre-release 5](https://github.com/kanjitalk755/macos9-usb-tablet/releases/tag/pre-release5)
+by kanjitalk755, installed in System Folder:Extensions. Its
+[MIT notice](licenses/USBTabletINIT-MIT.txt) accompanies the environment.
+The launcher supplies `-device usb-tablet`; keep `-machine mac99` without
+`via=pmu`. This is the extension-based driver, not a firmware-loader setup.
+
+The clean base comes from [UTM's Mac OS 9.2.1 release](https://github.com/utmapp/vm-downloads/releases/tag/mac-os-9.2.1).
+Release checksums identify the final prepared disk, separately from that base.
+
+## Release checks
+
+The clean installation was tested on disposable copies: first accounts and
+logins on both boards, VNC authentication and pointer alignment, native receiver
+deployment, and automatic recovery from a stopped BBS and a stopped VM.
+The independent StuffIt installation also passed registration and login.
+See [the validation record](validation.md) for the executed checks and scope.

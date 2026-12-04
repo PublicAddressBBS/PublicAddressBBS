@@ -1,0 +1,10 @@
+=          - Redisplay this Email
+Return, +  - Go to next Email
+-          - Go to previous Email
+#          - Go to Email # specified
+A          - Download file attachment
+D          - Delete this Email
+F          - Forward this Email
+L          - List Email
+Q          - Quit Email module
+R          - Reply to this Email

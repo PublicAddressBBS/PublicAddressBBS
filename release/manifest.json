@@ -1,0 +1,1830 @@
+{
+  "format": "AppleDouble v2 plus raw data forks",
+  "rootName": "Public Address Redux",
+  "specification": "https://www.rfc-editor.org/rfc/rfc1740.html",
+  "entries": [
+    {
+      "path": [],
+      "storedPath": "",
+      "kind": "directory",
+      "finderInfo": "002f000d010901a103e0009c01c00107003cffdac34000000000000000000000"
+    },
+    {
+      "path": [
+        "Downloads"
+      ],
+      "storedPath": "Downloads",
+      "kind": "directory",
+      "finderInfo": "000000000000000003e000000001010700000000c34000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers"
+      ],
+      "storedPath": "Drivers",
+      "kind": "directory",
+      "finderInfo": "00ad009b018d022f03e000000081020700000000c34000008000000000000000"
+    },
+    {
+      "path": [
+        "EMail"
+      ],
+      "storedPath": "EMail",
+      "kind": "directory",
+      "finderInfo": "002e000800ea019c03e000000101010700000000c34000008000000000000000"
+    },
+    {
+      "path": [
+        "Files"
+      ],
+      "storedPath": "Files",
+      "kind": "directory",
+      "finderInfo": "002e000800ed015a03e000400001020700000000c34000008000000000000000"
+    },
+    {
+      "path": [
+        "Icon\r"
+      ],
+      "storedPath": "Icon%0D",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 2670,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "826d9c6b1bff4c7318372e4c3b6e3f46bcdff52a4692e74b5cd7383cbcb2133a",
+      "appleDoubleSHA256": "df404fedb8d2d320260b27e7e3c9c6bd58b7a01c0e5d2dbd39a448a0c7384e84",
+      "finderInfo": "5445585474747874400000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Logs"
+      ],
+      "storedPath": "Logs",
+      "kind": "directory",
+      "finderInfo": "000000000000000003e000400081010700000000c34000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules"
+      ],
+      "storedPath": "Modules",
+      "kind": "directory",
+      "finderInfo": "002e000800f100c603e000400101020700000000c34000008000000000000000"
+    },
+    {
+      "path": [
+        "PA Registration Form"
+      ],
+      "storedPath": "PA Registration Form",
+      "kind": "file",
+      "dataBytes": 2948,
+      "resourceBytes": 332,
+      "dataSHA256": "9a4e91d9d08067ef82eec18c3c6e2422f888c78fbabdf340d29568d7b5bc5e7a",
+      "resourceSHA256": "f5490e2492fcdf36cfeae9e012e23be83c102dacc6d545d5e161e6d066770a42",
+      "appleDoubleSHA256": "7761dd782c6c22de9484964ecbcc8051b7c2754fb63003107f42b857803c45ba",
+      "finderInfo": "5445585474747874010000800001000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "PA v1.0b4d6 blurb"
+      ],
+      "storedPath": "PA v1.0b4d6 blurb",
+      "kind": "file",
+      "dataBytes": 178,
+      "resourceBytes": 332,
+      "dataSHA256": "ff8988fa456de7041ee7a20d06a7706c9258642e2229f2577df228bf00fd05fc",
+      "resourceSHA256": "386d16cbab94892dc1460ac26e4a46b16cf2e7c88ed9addf4ddb70f44290fc0e",
+      "appleDoubleSHA256": "e98ef04434e27b248dcfb75bffbd15830c5bd2f6847409fd1a175ef6e4e528bb",
+      "finderInfo": "5445585474747874010000800081000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Protocols"
+      ],
+      "storedPath": "Protocols",
+      "kind": "directory",
+      "finderInfo": "0080000900e000e903e000800101010700000000c34000008000000000000000"
+    },
+    {
+      "path": [
+        "Public Address (FAT)"
+      ],
+      "storedPath": "Public Address (FAT)",
+      "kind": "file",
+      "dataBytes": 1079870,
+      "resourceBytes": 764014,
+      "dataSHA256": "2dd1f4a60ffdd2a9e6be184f7fb0606a5cc019614d81ac41e68805e49d2b1013",
+      "resourceSHA256": "64244fc5c438522765e0da6dfbbe2c0784ae6460d7e773bd001223f6f50e4ea2",
+      "appleDoubleSHA256": "469e21a9653a3f82eb4cfb3db0ed899d16e7379b01fa8635601542caf649226e",
+      "finderInfo": "4150504c50424144210000c00001000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Return To PA"
+      ],
+      "storedPath": "Return To PA",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 9778,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "6c718b9ecd44be34e7e397cc7cbccfe2741f9cf5b6d535590156da1d1cb2ea2b",
+      "appleDoubleSHA256": "078b890bbc7a07d2b6af4c61c608b71b1ceefd10f39098670ad0f4a5ec98670c",
+      "finderInfo": "4150504c52545041210000c00081000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Root"
+      ],
+      "storedPath": "Root",
+      "kind": "directory",
+      "finderInfo": "000000000000000003e000c00101010700000000c34000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "Apple Personal Modem"
+      ],
+      "storedPath": "Drivers/Apple Personal Modem",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 286,
+      "dataSHA256": "3bfa0e69d4eb48f5f030a42ea2e963a3b874f7a6dab992a538874062931c37d5",
+      "resourceSHA256": "263689ec019bfc1a9b6c2b4b5fc241224099b12a5aa0c47da1aca9a0d33d709d",
+      "appleDoubleSHA256": "a8ef242761526e8e41b6e3574b86b4393efd4aa3c81e8c553273ea338536dc78",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "BOCAMODEM v.34/28.8"
+      ],
+      "storedPath": "Drivers/BOCAMODEM v.34%2F28.8",
+      "kind": "file",
+      "dataBytes": 5458,
+      "resourceBytes": 0,
+      "dataSHA256": "2bc17a1a4852512f7754fe198c30c6c40c44d0102abc2a90b07ea80e15f6f5fa",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "4ec5bbdecec58f4e681d8ce940a838e0c6cf1c6e0bc966c81575c762b79cf003",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "Express Modem 14.4"
+      ],
+      "storedPath": "Drivers/Express Modem 14.4",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 0,
+      "dataSHA256": "96498c38c885eef3240ffab6f81f357247c5a5278706a80293320b362ef72d68",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "6faf94e9fdc811e848b5d7b79d699690cfe736269d9ad056ebea01b5b208ad45",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "FastMac v.34/28.8"
+      ],
+      "storedPath": "Drivers/FastMac v.34%2F28.8",
+      "kind": "file",
+      "dataBytes": 5458,
+      "resourceBytes": 0,
+      "dataSHA256": "2bc17a1a4852512f7754fe198c30c6c40c44d0102abc2a90b07ea80e15f6f5fa",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "ed0442272a501f6d5b5784a3bf82b04ade607a85e17a3119a61025409d41dfe6",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "Hayes Compatible 2400"
+      ],
+      "storedPath": "Drivers/Hayes Compatible 2400",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 286,
+      "dataSHA256": "42484a748f8a061fef4d980c200be561491f6345b047135dfaf7994d4d57be71",
+      "resourceSHA256": "570b06587f993bfadd948baf76ee586f9492f0441041f680de682937d3f301ab",
+      "appleDoubleSHA256": "fdd7b02e9bc7a600d1222a30a839a3aa23067860254fe26fe4aaf11da629e385",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "Hayes V-series ULTRA"
+      ],
+      "storedPath": "Drivers/Hayes V-series ULTRA",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 0,
+      "dataSHA256": "95063c3adb455e3185213af31554808f7bd04dcd2bb63fcda57515a50933aa05",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "db857d5e5c6f438868b77515ed0d18b1f17369a59f4e380cc7fa92f849c1a3b0",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "Intel 14400ex"
+      ],
+      "storedPath": "Drivers/Intel 14400ex",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 286,
+      "dataSHA256": "e2963c2c65b61d8923b5dfc10d40e948becdb5657e382d9070d87f4463494d3e",
+      "resourceSHA256": "4ec90ccca3860771583087db18ec3ca29a8f4d5a90d4ffbde9e36dc6ab795f2e",
+      "appleDoubleSHA256": "30b48957ec3bcbb1923b02f52661170ec894a1ea4e29fd827ff75e3dffcd0002",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "LineLink 144e"
+      ],
+      "storedPath": "Drivers/LineLink 144e",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 0,
+      "dataSHA256": "e4d9b08650f7abd7f4a6b5ec57a497d5f06f5374535a331aaba4be2ad59a1453",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "5c022dba5ff1b0c85d23ce2d13506618928717e90136869e8dae7b1a649ec3cf",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "Magnum 14.4/28.8"
+      ],
+      "storedPath": "Drivers/Magnum 14.4%2F28.8",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 0,
+      "dataSHA256": "3de263d577b1f38f91b2e18a35a55e7d14ea4b82d55f81b86a951376cc73c1bd",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "f6b5967ed268e2b6e53b35ed02f8110ca391f949de7555ed3b7212455d10a2c7",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "PP 14400FXSA v.32bis"
+      ],
+      "storedPath": "Drivers/PP 14400FXSA v.32bis",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 286,
+      "dataSHA256": "05269dd5d07f581926c21dfae1515ce5ba33d9a7cb111004e8f2976ec175698b",
+      "resourceSHA256": "d5c227ff187f8a26dc1ed66acb0563437aa72b9ccccf87fadee46e129c5ba0e9",
+      "appleDoubleSHA256": "36067edc8c0540a2cdfd849583fc6b2f30bfb264269966bb21242b7ea686e968",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "PP 9600SA V.32/42bis"
+      ],
+      "storedPath": "Drivers/PP 9600SA V.32%2F42bis",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 286,
+      "dataSHA256": "a2f15a51b5ff2d2b3b1717a7b1559300c5170c1eb3e8d19e12520394a58fb87e",
+      "resourceSHA256": "8167db4063ca0bc52af5469e9c5fe3bde239ec550ed522272db46d8a32983586",
+      "appleDoubleSHA256": "1d238b51aad10268d69c1bc1307085ab534a3629085343bb821cb5281d223265",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "Prometheus Ultima Home Office"
+      ],
+      "storedPath": "Drivers/Prometheus Ultima Home Office",
+      "kind": "file",
+      "dataBytes": 4600,
+      "resourceBytes": 0,
+      "dataSHA256": "8f2781aa661b8bd24672e6e34dd81e27097990fc2191ef9a2390b0661a36a738",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "8141e4e664c609cdf28307c30855cc67dd357625893b4d21c5fbb6676914096f",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "Quicktel 2400"
+      ],
+      "storedPath": "Drivers/Quicktel 2400",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 286,
+      "dataSHA256": "0341779c69d1561823b9aaf908b8232aab3888abca719306162943290c2caa80",
+      "resourceSHA256": "c4ae109edbf3dae096e5f515a1225e315e6f384db4d6d74e980d0873b3db2f03",
+      "appleDoubleSHA256": "d4341aca42611bdbac51eca4a14eb836cd363e59340b38aef6b553828b5fd62f",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "Supra 28.8"
+      ],
+      "storedPath": "Drivers/Supra 28.8",
+      "kind": "file",
+      "dataBytes": 5194,
+      "resourceBytes": 0,
+      "dataSHA256": "af5f805d5343443ae3b840623e10e77e6e25936665df1896f09f08e71d4e9cd0",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "8d00278909046083c91550aacd3179b7612682485510947a2753a18fb7513c0b",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "SupraFAX 14.4 v32bis"
+      ],
+      "storedPath": "Drivers/SupraFAX 14.4 v32bis",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 286,
+      "dataSHA256": "4a5d05f28865a77aa12e78ad48cc5d462ff3fc71f21f1df9c70ffc558cf9e13f",
+      "resourceSHA256": "2a2a0ae6e9eb72a55dbea1911b124f41d30aeaa2fe0eda91c536ee005e4ad3df",
+      "appleDoubleSHA256": "0b1d089ee53a250b015ee72bd962480b74d3bf85d508fd46bb161686f6519eae",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "TelePort ADB Modem"
+      ],
+      "storedPath": "Drivers/TelePort ADB Modem",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 286,
+      "dataSHA256": "104764d4578c0adec6e94ba8c73cdb77a68073a3b0c72a6063379d9b2cfecbe3",
+      "resourceSHA256": "c0ab98a96daf48595010a4594c9326fe572e272830471b471f3bf2df2db4dca9",
+      "appleDoubleSHA256": "4adc5f426f445d0f86dd6d348004d2d0b5a13e816991a62e9fb35c54611831a7",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "Telebit T2500"
+      ],
+      "storedPath": "Drivers/Telebit T2500",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 0,
+      "dataSHA256": "2c5fe1568f0ea52fa4f72258f91fe157e585895c5e8e4c62cf682c8b7b82b61c",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "21541586de8bfc06478e3df8a3f24bcfb0cea144ea2ea00923e6b722a330f8b4",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "Telebit Trailblazer Plus"
+      ],
+      "storedPath": "Drivers/Telebit Trailblazer Plus",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 0,
+      "dataSHA256": "a73efffaf17c994174c865e8218f1eb56a69721b630aec235e25ab3b82e4d2b1",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "5844a98d2186694120bf0c6f6a2f40ce48e6dc1871ff169bf90696340e36cd54",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "USR Dual Standard Driver"
+      ],
+      "storedPath": "Drivers/USR Dual Standard Driver",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 286,
+      "dataSHA256": "974c84d557a548ffbe3a66bc221394af6f7cbb1dfa846b4515212f5473367420",
+      "resourceSHA256": "d4ff9f6a947406ddce5eb62d392f75b079ac90603e5b267819867caa82f68049",
+      "appleDoubleSHA256": "3a4d12aca820f16cb9e121c5d1251903c08954a1360783fe5922c15549f1abc9",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "USR Sportster 14.4K"
+      ],
+      "storedPath": "Drivers/USR Sportster 14.4K",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 0,
+      "dataSHA256": "0db08e6da1fc1dcb8d735f5fff44950ac8e38943335782a9d20c26226d372dd5",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "e6023b1aeb34ac5919b577f1a5c68f992e0c73bb87970940679d4a0bdc176ef2",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Drivers",
+        "Zoom V.32bis"
+      ],
+      "storedPath": "Drivers/Zoom V.32bis",
+      "kind": "file",
+      "dataBytes": 3748,
+      "resourceBytes": 286,
+      "dataSHA256": "75ce9817dc6a4fa2f538150e9659fd37c14a5fc2d260ec828a5f848643643877",
+      "resourceSHA256": "92538727b0d648b82db1e4080d0d71c86f62c55a3eefcbec52aae25236ed7574",
+      "appleDoubleSHA256": "941124989cedaa281602557e1c35ca56e359787ac8cfb2d2978fd7d00ebb4f2a",
+      "finderInfo": "4d4f444d50424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "EMail",
+        "File Attachments"
+      ],
+      "storedPath": "EMail/File Attachments",
+      "kind": "directory",
+      "finderInfo": "0000000000000000010000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "EMail",
+        "User Notices"
+      ],
+      "storedPath": "EMail/User Notices",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 0,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "d98476059fa9fe9f28a914a28884d63439cd0948a9af0e5000da97dbcdb8476e",
+      "finderInfo": "4441544150424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "ANSI Welcome"
+      ],
+      "storedPath": "Files/ANSI Welcome",
+      "kind": "file",
+      "dataBytes": 82,
+      "resourceBytes": 0,
+      "dataSHA256": "12bf11b15c33d22da1f4eca1e90a483abeaf32f9f2305a8957388a69e2699814",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "d78c873d3e74a09ba125ae1017f042dd661ebdfc9782a2c841dd2edc1847d1c0",
+      "finderInfo": "54455854504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "ANSIChat Backdrop #1"
+      ],
+      "storedPath": "Files/ANSIChat Backdrop #1",
+      "kind": "file",
+      "dataBytes": 239,
+      "resourceBytes": 582,
+      "dataSHA256": "f0f1cb8bba92e52d0b73c056049792be24e6daa5db7624c0546172b655436276",
+      "resourceSHA256": "d4724320e93eba4f9dce5531b4afc11fd77870be94f57aee8b46e0039987c707",
+      "appleDoubleSHA256": "dd1deceb7742b38338d3e9eadb35d7c336f210b5e097e2d337309f51a97dd577",
+      "finderInfo": "54455854504241440000b1e0b260000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "ANSIChat Backdrop #2"
+      ],
+      "storedPath": "Files/ANSIChat Backdrop #2",
+      "kind": "file",
+      "dataBytes": 488,
+      "resourceBytes": 582,
+      "dataSHA256": "1bbce87758b3523f89a0a3322da9661a0e3614b55838a608793cf73c51ae87cb",
+      "resourceSHA256": "6392f49a00227a6f3ba22370b18d2c210c535e634ab0e70425f6bf402b501a4f",
+      "appleDoubleSHA256": "f2a51f1657276c3c1b8ffda3b542347cf09d3e78e8fadca77da50fbc58d5ce07",
+      "finderInfo": "54455854504241440000b1e0b2e0000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "ASCII Welcome"
+      ],
+      "storedPath": "Files/ASCII Welcome",
+      "kind": "file",
+      "dataBytes": 82,
+      "resourceBytes": 0,
+      "dataSHA256": "12bf11b15c33d22da1f4eca1e90a483abeaf32f9f2305a8957388a69e2699814",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "2d7ca87bfe936c153d587e04f51dd9ecd606a1f4ae6fb6c394a1f45657eb5f95",
+      "finderInfo": "54455854504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "BBS Resources"
+      ],
+      "storedPath": "Files/BBS Resources",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3328,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "64507cc62db6021bdb82920be184ae90932902cc5465f159d6e1ef08b6a72ded",
+      "appleDoubleSHA256": "3e13c339f07ab6265355896612899cb7be9ebfe8770a691b69982e45f42e7c75",
+      "finderInfo": "72737263504241440000b214b260000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "ChatRoom Intro"
+      ],
+      "storedPath": "Files/ChatRoom Intro",
+      "kind": "file",
+      "dataBytes": 184,
+      "resourceBytes": 0,
+      "dataSHA256": "59a761ce4f067d3661df2d077d9360bb74897d38d6a1194e5c35bd72b65ab4ae",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "d3670833b1e5ca4d92ef452872f9ad54de32b4f938df1b5cee60a6f319588228",
+      "finderInfo": "54455854504241440000b214b2e0000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Disconnect"
+      ],
+      "storedPath": "Files/Disconnect",
+      "kind": "file",
+      "dataBytes": 207,
+      "resourceBytes": 0,
+      "dataSHA256": "5882eb8b2ef993f21384ea692b91d64a25d5af97d606db3d6c23ddc1ef5e7585",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "31355c610788323b261b877b222e2676c6df678d8f6ea0a6ad00cfb47cdaa1cb",
+      "finderInfo": "54455854504241440000b214b320000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "EMail Help ANSI"
+      ],
+      "storedPath": "Files/EMail Help ANSI",
+      "kind": "file",
+      "dataBytes": 332,
+      "resourceBytes": 0,
+      "dataSHA256": "559aedc08ef00caab1fe74feaaf37323520595d80aff8d8df5deaa281e60f098",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "1abc51e2ff1e342a5cbc6312de8d119ab00eb224c0a2ec522c4c8500e3e3ab36",
+      "finderInfo": "54455854504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "EMail Help ASCII"
+      ],
+      "storedPath": "Files/EMail Help ASCII",
+      "kind": "file",
+      "dataBytes": 332,
+      "resourceBytes": 0,
+      "dataSHA256": "559aedc08ef00caab1fe74feaaf37323520595d80aff8d8df5deaa281e60f098",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "2317b652c0b92afe008e244274daabe1f79f0775b8ef36ef0e848e4447844eb6",
+      "finderInfo": "54455854504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Folder Info"
+      ],
+      "storedPath": "Files/Folder Info",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 0,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "9432aa341b502c8d7ecf0b75b57988d3f2cc798e61a12e1d048478a666f65460",
+      "finderInfo": "464c447350424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "HierFooter"
+      ],
+      "storedPath": "Files/HierFooter",
+      "kind": "file",
+      "dataBytes": 258,
+      "resourceBytes": 0,
+      "dataSHA256": "4c3b1c80f730b75159782822a6e41b47e58faba1d9d53a73459c7ca9534731d3",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "87abaafda5735e52f0335cea712a7099367db4f7b868e9014658d94d2fcb489a",
+      "finderInfo": "5445585446454c580000b248b1e0000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "HierHeader"
+      ],
+      "storedPath": "Files/HierHeader",
+      "kind": "file",
+      "dataBytes": 328,
+      "resourceBytes": 0,
+      "dataSHA256": "db1f878a3997a4eb3b4f1670a3f25026fd8ac1e39738a82c18c782594acef4a6",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "c7e05425e9de4e3a5586662c8fd5ebe3231d3ab6209c8f733e81f2ca1bf49219",
+      "finderInfo": "54455854504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "HierTemplate"
+      ],
+      "storedPath": "Files/HierTemplate",
+      "kind": "file",
+      "dataBytes": 107,
+      "resourceBytes": 0,
+      "dataSHA256": "e60372aa680f98d794e5d85494ed6c4e70f750ad2e34daf0111b8903bbd3560f",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "d0416d24d26eef7ee26b4c2e76cd313de9ba8f5d43ef37c5c5f998cb8e691822",
+      "finderInfo": "5445585446454c580000b248b260000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Long File list template"
+      ],
+      "storedPath": "Files/Long File list template",
+      "kind": "file",
+      "dataBytes": 69,
+      "resourceBytes": 0,
+      "dataSHA256": "62d3d7d98eebd1787c2a691eed67800afdda8c0a985afc28fabf30a1d4852eeb",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "aea30e947f0aada4db3e8770c0c85487a6f1c8924b5a0861d9e4a1671dccacfc",
+      "finderInfo": "54455854504241440000b248b2e0000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Main Menu ANSI"
+      ],
+      "storedPath": "Files/Main Menu ANSI",
+      "kind": "file",
+      "dataBytes": 1364,
+      "resourceBytes": 0,
+      "dataSHA256": "a428722cfc19a6cf62265363c7ab9a11da3979659459957eece28ff2bcbc3008",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "3789c5b128b3fb67ced4f8bc42f7e9b960a9e5f05e2c1ba81fe1af0cf148e6f1",
+      "finderInfo": "54455854504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Main Menu ASCII"
+      ],
+      "storedPath": "Files/Main Menu ASCII",
+      "kind": "file",
+      "dataBytes": 710,
+      "resourceBytes": 0,
+      "dataSHA256": "ac3784c64d5508066c04105522b716f3ef27cb6398da30e9b1ffa45dc113dbb7",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "da0c0d2e87972f4507821aa9f54bd31f92dc743d99769df4ff84e28b415ead08",
+      "finderInfo": "54455854504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Message Help"
+      ],
+      "storedPath": "Files/Message Help",
+      "kind": "file",
+      "dataBytes": 201,
+      "resourceBytes": 0,
+      "dataSHA256": "b7aeb7d49979721f161378edb8575ef1eb5d72560c941a9c787f9e9150cd28c7",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "2d7ddd229601defab41862fec08f53294238b3b165865cca94de7b8da823d865",
+      "finderInfo": "54455854504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Message Template"
+      ],
+      "storedPath": "Files/Message Template",
+      "kind": "file",
+      "dataBytes": 866,
+      "resourceBytes": 0,
+      "dataSHA256": "d03e3978a66c1d8cfac7d5a4de24bcf48a230a1846bb4becf4bc35aab008e2c8",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "97858122d1293129c100527b777b96c0e26d478b5e1fd97a6dd36d9150ccef79",
+      "finderInfo": "54455854504241440000b27cb2e0000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "New User Info"
+      ],
+      "storedPath": "Files/New User Info",
+      "kind": "file",
+      "dataBytes": 283,
+      "resourceBytes": 0,
+      "dataSHA256": "f29243030b7e1d4e9210746f51d69c5764f029379033f0c8e32a746f6cfc6380",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "a8be423600bd1ae7d71a8b64af59b81f92b5dda08bd5389608bbd8fca6ebda66",
+      "finderInfo": "54455854504241440000b2b0b1e0000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "News"
+      ],
+      "storedPath": "Files/News",
+      "kind": "directory",
+      "finderInfo": "0000000000000000010000d00040000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "No New Users"
+      ],
+      "storedPath": "Files/No New Users",
+      "kind": "file",
+      "dataBytes": 133,
+      "resourceBytes": 0,
+      "dataSHA256": "7116e18d9b8ca67855e42148ff5340816b39671a5b2a2a40b1faf52226b65cb2",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "c5df6e3c4c3131fea20ae983d3895aa60b447da4720fbec7e2a2df6729d034f2",
+      "finderInfo": "54455854504241440000b2b0b260000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "PA Prefs"
+      ],
+      "storedPath": "Files/PA Prefs",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 33600,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "35f3ce8788d16a1068703b8d2abeb67015593d9d3ebc08f367f4a6545b6400a7",
+      "appleDoubleSHA256": "b429a4454ba77f07fadb9fad80338e1a1c2b8a579fd405e489def3fda6812d94",
+      "finderInfo": "50524546504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "PA Users"
+      ],
+      "storedPath": "Files/PA Users",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 0,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "16fc484e3120ecc27289bbceab6f11d97fb3d0bc10c47428c1874c0c1112a883",
+      "finderInfo": "5553455250424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Short File list template"
+      ],
+      "storedPath": "Files/Short File list template",
+      "kind": "file",
+      "dataBytes": 89,
+      "resourceBytes": 0,
+      "dataSHA256": "29339106b12e322a103561fb21c7540326a2f655e071c6f9fa841f67f0a429b1",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "5cb4162076f90193bcb36ee5e8721df768d57ff850329fffc69245da1eb2ac8f",
+      "finderInfo": "54455854504241440000b2b0b2e0000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Transfer Help ANSI"
+      ],
+      "storedPath": "Files/Transfer Help ANSI",
+      "kind": "file",
+      "dataBytes": 220,
+      "resourceBytes": 0,
+      "dataSHA256": "387608bbc74bdb94bbdf69ebfa41ff4d639763b6f74646d133b4df34a142ce7d",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "e573f0c0147a8bbf904c1b41243752ee66412542ebdeec7aee3c00d65cfc1f97",
+      "finderInfo": "54455854504241440000b2e4b220000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Transfer Help ASCII"
+      ],
+      "storedPath": "Files/Transfer Help ASCII",
+      "kind": "file",
+      "dataBytes": 220,
+      "resourceBytes": 0,
+      "dataSHA256": "387608bbc74bdb94bbdf69ebfa41ff4d639763b6f74646d133b4df34a142ce7d",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "4064b7e324a9127d9852073f5147070c5270df90ef0b0ed7c62e58ef14c393c5",
+      "finderInfo": "54455854504241440000b2e4b2a0000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Upload ANSI"
+      ],
+      "storedPath": "Files/Upload ANSI",
+      "kind": "file",
+      "dataBytes": 170,
+      "resourceBytes": 0,
+      "dataSHA256": "9d8be48725985439764e6b2a21fdf2b23b7e93259a4e5f120c28576cdd42a293",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "2c9552b0843f93f02e252ddba4d7607a352d354f324b9834a85701e0e63bb298",
+      "finderInfo": "54455854504241440000b2e4b320000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Upload ASCII"
+      ],
+      "storedPath": "Files/Upload ASCII",
+      "kind": "file",
+      "dataBytes": 170,
+      "resourceBytes": 0,
+      "dataSHA256": "9d8be48725985439764e6b2a21fdf2b23b7e93259a4e5f120c28576cdd42a293",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "4314d5359a51c7fab7f955f46efdbd42169c44e5516b676388482f208dce23db",
+      "finderInfo": "54455854504241440000b318b1e0000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "User Data"
+      ],
+      "storedPath": "Files/User Data",
+      "kind": "directory",
+      "finderInfo": "0000000000000000010001380040000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Validation Feedback ANSI"
+      ],
+      "storedPath": "Files/Validation Feedback ANSI",
+      "kind": "file",
+      "dataBytes": 60,
+      "resourceBytes": 0,
+      "dataSHA256": "9b5e43c81fc26f180b48dfd8f42e54a43e0935f6c032ef71f14f65c14c710836",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "65f98bf97486e7ea1958ef4ae3e01b6a067de1dc018516f13e29b2f5cdbf3660",
+      "finderInfo": "54455854504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Files",
+        "Validation Feedback ASCII"
+      ],
+      "storedPath": "Files/Validation Feedback ASCII",
+      "kind": "file",
+      "dataBytes": 60,
+      "resourceBytes": 0,
+      "dataSHA256": "9b5e43c81fc26f180b48dfd8f42e54a43e0935f6c032ef71f14f65c14c710836",
+      "resourceSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "appleDoubleSHA256": "cb16e9c3f6e744a2b8a86d84a79d0970dcea21afbd9d0c2f3a8f944f69405f9b",
+      "finderInfo": "54455854504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        " Module Prefs"
+      ],
+      "storedPath": "Modules/ Module Prefs",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3537,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "51172f90a284b995e6f462e01a351fa5370931a27b8d4906ea055b9282c71b7c",
+      "appleDoubleSHA256": "166feb0be7c0e04b0b90191abafd8eeef65c6d52253d345e36fc04b8281a817a",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "ChatRoom Modules"
+      ],
+      "storedPath": "Modules/ChatRoom Modules",
+      "kind": "directory",
+      "finderInfo": "00a7004a01c302220100ffffffff012000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Check EMail"
+      ],
+      "storedPath": "Modules/Check EMail",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 1433,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "061187abc12b467870992f39d3dd9ab2d7933dff450eda8753d0ff017491e308",
+      "appleDoubleSHA256": "b6832515a9dc5d12e4c5c0c532f2993855eb1e9ebd35f9ec35e3d363186e21de",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Defaults"
+      ],
+      "storedPath": "Modules/Defaults",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3936,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "48c72e6c573e8ef66f518aad6c1836d1dabafc5e31280ab7488f2d75db61450b",
+      "appleDoubleSHA256": "49c5a330affc17db1cca856bba6d9aab2653fcd463bb52f56068dbf33738994f",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Disconnect"
+      ],
+      "storedPath": "Modules/Disconnect",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 1062,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "9cf884f091eb643558490369c56278d4492b97d688684076056b33ca70957385",
+      "appleDoubleSHA256": "4e78c9dbc339dd2e023c1fd66bffb0eb0e973281a841d11ae8178ef27ea079d5",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Editor"
+      ],
+      "storedPath": "Modules/Editor",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 13196,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "2e78199e8cd5551a4f9cfb87fe3d74415e1163009e69dcf581fa65ab365aa4d5",
+      "appleDoubleSHA256": "f8fa10aa6d3e31459ba6cd26737499f309bcf5d841228d5ab302a131e948c194",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Email"
+      ],
+      "storedPath": "Modules/Email",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 12943,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "d77ee30dea0e69b7b5b75171861253483de16c8011f90fa1c7de690bf1d911de",
+      "appleDoubleSHA256": "8e6f8e4907d21deb482fd830e48bb36f0d7fe12bdfec4a486a214130d65b8c32",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Feedback"
+      ],
+      "storedPath": "Modules/Feedback",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 8106,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "0349ca93590940f7caca6996be82adf91b0d105d20a7d43c4e3e297985d20a0b",
+      "appleDoubleSHA256": "e74a3008b0d2e551a837acfedc0357082ac6e3da1d960c02391d224857da295b",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "FileScan"
+      ],
+      "storedPath": "Modules/FileScan",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 570,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "838cec383014ff839c67d4a0f53c6619696e2190f84fedc82313c668dad84154",
+      "appleDoubleSHA256": "d376af69d5331291aec3b419f2bf90cddff456d93c22de7f364ce19f2c90f239",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Hier"
+      ],
+      "storedPath": "Modules/Hier",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 21553,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "6ef67ba4b3714a41d5c01a786d09d862eb9d0044f6053a2e32c6ee319d320996",
+      "appleDoubleSHA256": "56e242ce84a737680cf84d6fb56d784a33a7aab6642b14d3d8422ef9d68b12d4",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "IfANSI"
+      ],
+      "storedPath": "Modules/IfANSI",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 2048,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "e40a3a6e0fad41b547967ee6f12d39095aa2636eb171a8402d5d802e654d67c6",
+      "appleDoubleSHA256": "2292d1944c22034360596b1ec01a241dca10ffa0346f5d8a14f3cff508b00351",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Login"
+      ],
+      "storedPath": "Modules/Login",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3035,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "7fb3e6a2e0f65b800ed9fd6cb689d710193851a6ceb097eca71633dae537d48d",
+      "appleDoubleSHA256": "9e6ec419d00502e6e3ab39e07aa2df28d5e08a7794381657822ccbc26e1725ca",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "LoginChain"
+      ],
+      "storedPath": "Modules/LoginChain",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 5781,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "66c386ba02525c91d9cc5842193d325e3a804d4a74c13d3f3a386396630d9ff1",
+      "appleDoubleSHA256": "aaab978cddad8dc1259445583168d87d994577476057f1ae51d74f5a85d765a6",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Main Menu"
+      ],
+      "storedPath": "Modules/Main Menu",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 25246,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "6bf0da85b348c54ce27771a69206b0f751b246b60da09b19ed6f824badb1e5fe",
+      "appleDoubleSHA256": "3f1ddf368576b1e0345d2dfeef4f7e14b95d40589b754893c8517541ab932738",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Main menu text"
+      ],
+      "storedPath": "Modules/Main menu text",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3652,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "bc5abd013066752a82fc784f9bff3a655a7e6247a831e66ce7b45b9ee777f469",
+      "appleDoubleSHA256": "4f7c58595702f80f0d1344632276d44598167f7979a3d22ee14d945b09993fe6",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules"
+      ],
+      "storedPath": "Modules/Message Base Modules",
+      "kind": "directory",
+      "finderInfo": "00a7004a01c302220100ffffffff030000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "New User"
+      ],
+      "storedPath": "Modules/New User",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 7366,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "4fe1859d1c11fee473cf022d0b7907a32420010fd1137493c18885d9fc222a8e",
+      "appleDoubleSHA256": "9bb35462fc6a92b08d557c968354facd4b5cddddd982c28b45749a27b47773cd",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Notices"
+      ],
+      "storedPath": "Modules/Notices",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 1205,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "14e48337cb469624e9e27f99278a6aac8a1ae79cec79a30323610119f887f4d5",
+      "appleDoubleSHA256": "b2c3e1b4200c771a3ec55a4df0b386cca8369249cfe033b6a7ee2f51b6696671",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "OnlineUsers"
+      ],
+      "storedPath": "Modules/OnlineUsers",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 2084,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "7fc0049643bf7b40b7709d582df2db16bbb167a3320f8bb4c5c71fbe9cbbcb6d",
+      "appleDoubleSHA256": "4b434ac53ded4c2572d99436269eca7f6eb5fbc89c5edfc340d1408af2e6a31a",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "PageSysop"
+      ],
+      "storedPath": "Modules/PageSysop",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3753,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "da98ad9305eff5cfd347225c70c14b21fbba8ec97482e607a5347f0bea5ce995",
+      "appleDoubleSHA256": "402e33dfb5e9b3964d68fb36e9378ac3185ce736c58edd00463598cb822fff2d",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Pause"
+      ],
+      "storedPath": "Modules/Pause",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 775,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "bde0d303b2a1a7a12f6defe0b295638dcc6c15e59be6c0922048b461ade08c88",
+      "appleDoubleSHA256": "f764b3096be40214bff112c7f9654bda503f23f2b258076fa607fe8b81c8da7c",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Prompt"
+      ],
+      "storedPath": "Modules/Prompt",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 18492,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "50697be60364e61195b7470ee40ffd95e4f5d878780f7d6b6145d38135cc27ce",
+      "appleDoubleSHA256": "3d36d981d1cbd35a39bbad45f2a7b26505b3ac5cdbcd702ed27231f684b4fec2",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Quit"
+      ],
+      "storedPath": "Modules/Quit",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 514,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "8e46003112de0ffb5d43b955186d78be20d05137d5da80aa8a41cc09d72f3285",
+      "appleDoubleSHA256": "7fb2fc2688a97245a46b510cfa71302fe5ebe64a1a3e742d60d586be90d912da",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "SelectFolderByType"
+      ],
+      "storedPath": "Modules/SelectFolderByType",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 4231,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "eede560e107152e65d5c977d1696cfdc2caafe785e1defd4344018c037dd78f4",
+      "appleDoubleSHA256": "c35abb07073efb0394e1627b3819b2ba8b2ed8148445e0bb31e2c0126397b4ce",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "SendMail"
+      ],
+      "storedPath": "Modules/SendMail",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 11486,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "2964f95c4aaa6c4bab38f3c5d478ed7b95b100ea2f2fd483313f67b9bc21a433",
+      "appleDoubleSHA256": "72320d6518363aa33510bf69a320c328b04611b131a87ee4f9753c357eb49fed",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "SenseANSI"
+      ],
+      "storedPath": "Modules/SenseANSI",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 1617,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "83985d6642a1ebd4ef7f87ce49f18976ce58efffb1b0af175276e402ddafd854",
+      "appleDoubleSHA256": "82ecad48e11305e68e4424f67a1c5792f56cb398861500e2de4d48f6615f652d",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "SetUserDirectory"
+      ],
+      "storedPath": "Modules/SetUserDirectory",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3005,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "13b3e0abe52acac08f525941974360ba0a1845330018d787806997586032f41f",
+      "appleDoubleSHA256": "5c71ef887098f8e1164532996ce3d8c9b55601a3815b49dd0b2a825f4719f2f4",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "SetUserFile"
+      ],
+      "storedPath": "Modules/SetUserFile",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3064,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "f3070ea3829ff14a9c96d0e331d9118ecbbc498f59c4d9ee224a2d0ae2299b8b",
+      "appleDoubleSHA256": "b4a4c61af122eaf9ca61df6aa2362f6c13977081c8b4b818bb595515e8173a8a",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Show Today Log"
+      ],
+      "storedPath": "Modules/Show Today Log",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 660,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "269b9fed2b290f1aedcb2190119742b67a04ec8e8ddc896883acc57ee48d0aac",
+      "appleDoubleSHA256": "8c67ac8e326bf8a305a46bf7e8535b8fe2463b7c75216dfc6c30f7f6355933cc",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Show Yesterday Log"
+      ],
+      "storedPath": "Modules/Show Yesterday Log",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 668,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "95b5eb8e2577be1f5ea3707cce0ecaf611e82d6e7051ac3de9b1325c46202b36",
+      "appleDoubleSHA256": "52b9aa518a43da3e82587214fa13f941c24e2c1955a20e2a68b968ba3b1306d5",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "ShowStats"
+      ],
+      "storedPath": "Modules/ShowStats",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 1853,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "0df5eeae3869c3963b4d30ab28f6410adb0ef69b889d8f9a20d7c469738e7e3f",
+      "appleDoubleSHA256": "bbd35186bb66a5c905c04e4895c0359e524bd4c5ee9002f587107df581135b0d",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "ShowText"
+      ],
+      "storedPath": "Modules/ShowText",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3649,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "b6c602146131678f75f9f5da3b4a9a922284a45a31f8002303536d192757dced",
+      "appleDoubleSHA256": "bbee145f1fef6e7581e7f22c935e7798ce0cfd1fdb67e47754c352a1c2c2dde0",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "SysOpChat Modules"
+      ],
+      "storedPath": "Modules/SysOpChat Modules",
+      "kind": "directory",
+      "finderInfo": "00a7004a01c302220100ffffffff020000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "System News"
+      ],
+      "storedPath": "Modules/System News",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 2214,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "db13c115a44beb18f188c0e84e8cc456b0adde27ff896920edaea2f327a3b6d8",
+      "appleDoubleSHA256": "559b86dd71c204f92c6eb233708e6bdc2c8df6809941373c4c4dd66435cd2690",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "TelnetOut"
+      ],
+      "storedPath": "Modules/TelnetOut",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 2891,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "4828b7e59e09b6c60b4b3eb80b71c7524fbdbb12d195b205f860a02b4c230517",
+      "appleDoubleSHA256": "8a2450d5d7b6d5c33f476f4ac39f29d5ace6dc0788209c6feb1b8f95358ea89d",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Text File"
+      ],
+      "storedPath": "Modules/Text File",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 1110,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "c24012760e286835bc63513949549e5d23bff398aea28b8d410f2fc16dd4602f",
+      "appleDoubleSHA256": "4316b6e0338324653f2879575c2b85703bbafd882b3568d356f486dcb35f2472",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Transfers"
+      ],
+      "storedPath": "Modules/Transfers",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 35425,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "5411cddc0994e7f08459c5ca9eed57fb7fb896814eaf456d1863d486ec2d8b42",
+      "appleDoubleSHA256": "95af3cee9d665e12a48f321e2ccec438d8c1f59af62f69f22521412bf91867e8",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "UseModem"
+      ],
+      "storedPath": "Modules/UseModem",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 4000,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "5c6b4240c5622a84832d5dd5ec72643bb5f9cb414a3bc53ce781f916fd28b17c",
+      "appleDoubleSHA256": "907307b76ca075bded38c3a482bc19f9d23b1b79693118e19b86bcb67be8af54",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "WelcomeChain"
+      ],
+      "storedPath": "Modules/WelcomeChain",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 5755,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "ee3afa6e78c957cfdd2326b0e5140741a063d89d357b1b69f7f1079880265fec",
+      "appleDoubleSHA256": "98d30e3126622b26ff29aea6717f7374a9d50eda7138d720aafb39867ae5ff5d",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "WelcomeText"
+      ],
+      "storedPath": "Modules/WelcomeText",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3647,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "0d6c61aa5e51ac6a13857e9b8a98a2c7cd4577b53debe66c74b4e7d498df30cd",
+      "appleDoubleSHA256": "6605e804423c34d4cf83b0682bfc7aa122d0b649bc213fdd13fc3b8bad6ea794",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Write News"
+      ],
+      "storedPath": "Modules/Write News",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 1531,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "69ba7b022c685adbde8e7b7b0176fbb44607d8e5fe71da9d3e70af8459ab0f28",
+      "appleDoubleSHA256": "422684b7253745fa0ff713b7a2301a0aab627a2e5c45aca05907744be9875114",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Protocols",
+        "XModem & YModem"
+      ],
+      "storedPath": "Protocols/XModem & YModem",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 9446,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "c405873b648a6a19bd7dc16679336a783e4e3d480e1141847485e097ca504b2d",
+      "appleDoubleSHA256": "dc2805727c86921e7348a0a83f60a1b3886ba41e6f981e72be83fb5ac052cf64",
+      "finderInfo": "54524e5350424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Protocols",
+        "ZModem"
+      ],
+      "storedPath": "Protocols/ZModem",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 20967,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "e4536aca729f1db0210fcc885df4e8056635c921c6bc5fd02fe037acfe0ab1bd",
+      "appleDoubleSHA256": "029d701fe2c51fc065c72fb405076ee8cb557ad7cfae423ec28812b184cde08a",
+      "finderInfo": "54524e5350424144000000000000000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "ChatRoom Modules",
+        "ChatRoom"
+      ],
+      "storedPath": "Modules/ChatRoom Modules/ChatRoom",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 42533,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "94b02c5c21c24abb9dda23b0d0adc550d77672e212d8f173e61046da9fe5746f",
+      "appleDoubleSHA256": "25186486c8890d7fc812a13f95a809929b6e1bf1ab62d6338c0a34feaa7f1edf",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "ChatRoom Modules",
+        "ChatRoom-Action"
+      ],
+      "storedPath": "Modules/ChatRoom Modules/ChatRoom-Action",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3933,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "b87a8af766b2c8d3899d281a30bf134eb4ab23a1676a0e69cc530cd1e805b26e",
+      "appleDoubleSHA256": "99b1fb3ae0521c6600ad9f400a1c834cda845d56f17f8d23b3605376b9cf8704",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "ChatRoom Modules",
+        "ChatRoom-Forget"
+      ],
+      "storedPath": "Modules/ChatRoom Modules/ChatRoom-Forget",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 2251,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "2299fded60b01a892c5ebf25fcbb63b865f2632244267fa8a408c882d503421a",
+      "appleDoubleSHA256": "7e7e4e371355bf7eea3ec7d3bf9c4a95d319e430d0d134ae618d797ab3bf4172",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "ChatRoom Modules",
+        "ChatRoom-Invite"
+      ],
+      "storedPath": "Modules/ChatRoom Modules/ChatRoom-Invite",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3425,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "0b40dc47e1ee770af62670463b7daf49d083feb2ebcc37d41646cc5f2ecb5cd8",
+      "appleDoubleSHA256": "e4885ae2a28d6fb21c91c2fbae4e52560003a87351a8c5f326374836c964a065",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "ChatRoom Modules",
+        "ChatRoom-Join"
+      ],
+      "storedPath": "Modules/ChatRoom Modules/ChatRoom-Join",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3337,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "241a2b7e0e653f59836d9e11815fb223a6653338a1f5a75620131691f4bbc9e2",
+      "appleDoubleSHA256": "17a58671b39fe43668570197c03b3bbdcf2425e3ee31e6b29941df17d304a1f7",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "ChatRoom Modules",
+        "ChatRoom-Page"
+      ],
+      "storedPath": "Modules/ChatRoom Modules/ChatRoom-Page",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3905,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "5e152d97fd1fd6425eacfe5297e711d7ca011c2191654ba3b37a850fbe61a225",
+      "appleDoubleSHA256": "fa67c17d124a26c4aa9142bf1e5318b68b5c6e66fcbe8ff511e917abec413790",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "ChatRoom Modules",
+        "ChatRoom-Whisper"
+      ],
+      "storedPath": "Modules/ChatRoom Modules/ChatRoom-Whisper",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 4043,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "d36678ad198720a41f66d1e90b8b94292ece832edef5967a97fd220ba78396e4",
+      "appleDoubleSHA256": "421ec0b653798af70476aa11ee8be3a38397921c48b970b93658faecbd202a17",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "DeleteMsg"
+      ],
+      "storedPath": "Modules/Message Base Modules/DeleteMsg",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 2497,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "e9fc9727cc44083b8998e1360e262612bc4529234e29db7f6eb3498563847849",
+      "appleDoubleSHA256": "5e4839b8f70156addbd62fe0256af484d80a1596e0d4e0aeface5d5d0844a59a",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "Display Message"
+      ],
+      "storedPath": "Modules/Message Base Modules/Display Message",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3655,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "ab2d2df9b8ff8820fb0364bf8ebfea88f74f420e2e0180dab2ca3d5763d14d77",
+      "appleDoubleSHA256": "eb0f4cc072495af32559f5a4fbb9e6cb8d15ba9650d9fcfe0e6c1ac75344c1e4",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "FlatMail"
+      ],
+      "storedPath": "Modules/Message Base Modules/FlatMail",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 4231,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "c2e37c16f22d49a5c59b4ff6bfb9c36b54e60a2bc7637e003744879cdc1f343a",
+      "appleDoubleSHA256": "d44cc792e37bb38a8a61ecea0d25b0db8d9bb0da1821277c7e67ec644cf5fd30",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "FlatMessages"
+      ],
+      "storedPath": "Modules/Message Base Modules/FlatMessages",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 4231,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "e45f3947ce58c966fe2d2f940edb00a6617c99dbb9e96e6fd55deb9e09b5a49c",
+      "appleDoubleSHA256": "ee48099cb0232061b74080d8e3fd1551d1e59462c186272b763fad6a768aaadb",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "Message Base"
+      ],
+      "storedPath": "Modules/Message Base Modules/Message Base",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 29903,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "d72bafe81578ed6ed417651a2e8ab73d6c2fbcff0339039f73efdbcdc86b693e",
+      "appleDoubleSHA256": "ffcf6905e423dbf3be0a67613cab6c869569eacbcc8cd9cf054cd694343383c9",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "Message Base (MAIL)"
+      ],
+      "storedPath": "Modules/Message Base Modules/Message Base (MAIL)",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 29385,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "91286a5c22b63c4df0e99755db54b749d064b5a479931fc4dddac86715e4489a",
+      "appleDoubleSHA256": "ffa632ebeab1c5555d58caa5e4d909cc554b8374e77af46781e06817b5d6e35c",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "MsgHelp"
+      ],
+      "storedPath": "Modules/Message Base Modules/MsgHelp",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3645,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "c5037a7b68763d80eec346dac667596543dd16cdd36f789756e2113590fdb8e7",
+      "appleDoubleSHA256": "c997e8acd1cee9aea4fe133dea97dc5b1bac3060200ea9c1cadc16c95e5d0330",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "MsgNewScan"
+      ],
+      "storedPath": "Modules/Message Base Modules/MsgNewScan",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 3680,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "1dce8270a648647f8d14be5f05a18fb34b0bc4135f02df844395725b7d5e151d",
+      "appleDoubleSHA256": "d5565e0ee5f199599ff42054ede87c547f5fa7d2177c94c827bcf043d7ecac2e",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "NextMsg"
+      ],
+      "storedPath": "Modules/Message Base Modules/NextMsg",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 1303,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "0363d89dd1d54b4c7b263458b74a567ac9692f2f2d49d25d9b28bc4a723a6779",
+      "appleDoubleSHA256": "004d18c49947080bb8e971be28e72b55fc8c505bcfb1321cb820b9e4df6f95f0",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "NextNewMsg"
+      ],
+      "storedPath": "Modules/Message Base Modules/NextNewMsg",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 1481,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "ca5e359c7f80195bba9c60ecfd9c00693184df1ad703a7ef647d10b795e98dbf",
+      "appleDoubleSHA256": "9f0e309b16ee2c4fe0b82c8bbf18a07b0aafa13f86f9ef8b5e0d26b709fe9513",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "PickThread"
+      ],
+      "storedPath": "Modules/Message Base Modules/PickThread",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 6155,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "7222534c091ba64aae2c7ca7e2da246dc2fea2bd4b7ff9797afbdb5201048a44",
+      "appleDoubleSHA256": "810e224817b6f1b641ec1275aa49e8945e2d59edad9b3af2758eb986b26d8e41",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "Post"
+      ],
+      "storedPath": "Modules/Message Base Modules/Post",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 4881,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "47ce703911ae0f7cd094990af76e09b28e8747774c45fe10449819bf7a577909",
+      "appleDoubleSHA256": "fcdb3f995b8b48e2fa198929bda949ed89ab2a82d41bcc81208d98ff2bb6da46",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "Post Reply"
+      ],
+      "storedPath": "Modules/Message Base Modules/Post Reply",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 2035,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "9af0cf40ab719cf281a6e027b54ca9d22e710749172257e78f5301f6960ada79",
+      "appleDoubleSHA256": "519e8be9d2942028c2ec3c03bc7e9f8a011fb93707b5f182f743dafd9d33322d",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "Message Base Modules",
+        "PrevMsg"
+      ],
+      "storedPath": "Modules/Message Base Modules/PrevMsg",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 1123,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "ab26666533f6ac60f03c3ce7a07f7c56df303a4190ab9deec464262d6062ced9",
+      "appleDoubleSHA256": "47b8e04c8d489340242a5c58375c7e69ff2a8c4fce93b0656029e87884e2b1b2",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "SysOpChat Modules",
+        "ANSISysOpChat"
+      ],
+      "storedPath": "Modules/SysOpChat Modules/ANSISysOpChat",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 10474,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "fef96de892b2a36eba05892aec352ca389256e9727a4f894d6488ff95a7557fe",
+      "appleDoubleSHA256": "3caadceb295aed72ef3575bdf46bc08d73645f216a03453c1e9d71187c5ba7a2",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "SysOpChat Modules",
+        "IfANSI - CHAT"
+      ],
+      "storedPath": "Modules/SysOpChat Modules/IfANSI - CHAT",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 2060,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "cc8e1ade5636f23f3ea351c227e6a7a5222a8f8e753277fbcd3c1ca231924fa2",
+      "appleDoubleSHA256": "5530042f54f3a817dbbc7ca296ab289a1426a9ad391b9d005bfd83bbac61a21a",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    },
+    {
+      "path": [
+        "Modules",
+        "SysOpChat Modules",
+        "SysOpChat"
+      ],
+      "storedPath": "Modules/SysOpChat Modules/SysOpChat",
+      "kind": "file",
+      "dataBytes": 0,
+      "resourceBytes": 1494,
+      "dataSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "resourceSHA256": "3bc29481df47aa5572e06da2a57c5971d22f201a3134b4341bed7834a54d6ca2",
+      "appleDoubleSHA256": "4a896b2c14007cca3c8add72bf0ffe9af2d2d924b91e321f25bb3b9981937161",
+      "finderInfo": "4d4f4455504241440000ffffffff000000000000000000008000000000000000"
+    }
+  ]
+}
