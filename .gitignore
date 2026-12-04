@@ -1,0 +1,14 @@
+# VM disks and packaged downloads belong on releases, not in Git history.
+*.qcow2
+*.qcow
+*.img
+*.iso
+*.utm/
+*.sit
+
+# Machine-local state and credentials.
+.pa-local/
+vnc-password.txt
+*.log
+*.tmp
+.DS_Store
