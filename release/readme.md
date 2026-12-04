@@ -1,29 +1,30 @@
-# Public Address Redux v1.1
+# Inside the StuffIt archive
 
-Curious what's in the download? Browse the application, modules, transfer
-protocols, and the screens your callers will see on a fresh board.
+This is the expanded Public Address Redux distribution. If you'd like to
+know what a caller sees at login, start with `files/Files/ASCII Welcome`.
+The board reads that text from disk, so you can give callers a different
+greeting without writing a line of Pascal. Its colour counterpart is
+`ANSI Welcome` in the same folder.
 
-When you're ready to install, open the StuffIt download inside Mac OS 9.
-StuffIt puts the Mac files back together for you, including the parts Finder
-needs to run them. [Public Address Redux v1.1](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1)
+To install the board, open the StuffIt download inside Mac OS 9. StuffIt
+puts the application, its modules, and the files they expect back together
+with their Mac names and icons. [Public Address Redux v1.1](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1)
 
 ## Reading this directory
 
-`files/` holds each file's ordinary data fork. Its `._` companion is an
-[AppleDouble](https://www.rfc-editor.org/rfc/rfc1740.html) file containing the
-resource fork and Finder information. Keep both. A zero-byte data file can
-still be a complete executable module: its code lives in the resource fork.
+A module may look empty when you browse it here. That's normal for a
+classic Mac file whose code lives in its resource fork. The ordinary file
+in `files/` holds the data fork, and its `._` companion holds the resource
+fork and Finder information in AppleDouble format. Keep the pair together
+when copying this checkout.
 
-`manifest.json` records original Mac names, directory entries, Finder metadata,
-fork sizes and SHA-256 hashes. Names that Windows cannot represent are escaped
-as `%HH`; for example, the classic invisible icon file is stored as `Icon%0D`.
-Empty directories are listed in the manifest because Git does not store them.
-
-With Python 3 installed, verify the checked-out tree from the repository root:
+`manifest.json` lists the original Mac names, empty directories, Finder
+information and checksums. A name such as `Icon%0D` is how we represent a
+Mac filename that contains a carriage return on Windows. With Python 3
+installed, you can check your checkout from the repository root.
 
 ```powershell
 python .\environment\Verify-Release.py
 ```
 
-Your first caller gets a clean board with empty mail and a call counter at
-zero. The setup guide takes you from there. [Running Your BBS](../running-your-bbs.md)
+[Installation and first call](../running-your-bbs.md#installation)

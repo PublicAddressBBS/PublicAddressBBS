@@ -1,113 +1,124 @@
-# Running the Mac
+# Running the Mac on Windows
 
-For your first boot, open the Mac desktop so you can see Public Address
-start and make a test call. Once that works, you can run the Mac as a
-Windows service and use VNC whenever you need to get back to the desktop.
-Keep a spare copy of the disk so you have a fresh starting point.
-[QEMU Environment v1.1](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/qemu-v1.1)
+There are two ways to sit at this Mac. For the first boot, open it in a
+window where you can watch Finder come up and Public Address start. Later,
+when you'd rather have Windows mind the board, you can run the same disk
+as a service and get back to the Mac desktop over VNC.
 
-Install QEMU for Windows. Run these commands from the extracted download or
-the distribution checkout and point the first one at your working disk:
+## Start in a window
+
+Install QEMU for Windows and unpack the [environment download](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/qemu-v1.1).
+Keep the original disk somewhere safe and make a working copy. In this
+example the working disk lives at `D:\BBS\disk-0.qcow2`. Substitute your
+path and run this from the extracted ZIP or the distribution checkout.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\environment\New-Environment.ps1 -DiskPath 'D:\BBS\disk-0.qcow2' -DesktopShortcut
+```
+
+If QEMU lives outside `C:\Program Files\qemu`, add `-QemuPath` with the
+full path to `qemu-system-ppc.exe`. Setup writes the paths and ports to
+`%LOCALAPPDATA%\PublicAddressVM\environment.json` and puts your new VNC
+password in `vnc-password.txt` alongside it.
+
+Double-click the **PublicAddressVM** shortcut, or open the Mac from PowerShell.
+
+```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\PublicAddressVM\Start-VM.ps1"
 ```
 
-Use `-QemuPath` if QEMU is not under `C:\Program Files\qemu`. Configuration
-goes in `%LOCALAPPDATA%\PublicAddressVM`. Setup generates a private VNC password
-in `vnc-password.txt` there. The second command opens the Mac desktop.
-
-| Script | Job |
-|--------|-----|
-| `New-Environment.ps1` | Validate paths and ports, generate local configuration and credentials, optionally create a desktop shortcut. |
-| `Environment.ps1` | Read configuration and assemble the shared QEMU command line. |
-| `Start-VM.ps1` | Start the guest with a screen, or use `-Headless` and VNC. |
-| `Install-Service.ps1` | Install a protected WinSW service and SYSTEM watchdog task. Requires administrator rights. |
-| `Watch-BBS.ps1` | Check QEMU and the Prod login prompt, then recover failed guests. |
-| `Verify-Release.py` | Check the expanded release against its fork and Finder metadata manifest. |
-| `receivers/*.bin` | Native MacBinary applets for manual Dev and Prod deployment. Expand on the Mac. |
+In a Telnet terminal, call Prod at `127.0.0.1:2323`. In a VNC client, use
+`127.0.0.1:5901`, leave the username blank, and enter the password from
+setup. You can have both windows open at once. It makes a nice first test
+to keep the Mac's port window in view while you call in from the terminal.
 
 ## Ports and separate instances
 
-Defaults: Prod `2323`, Dev `5555`, VNC `5901`, QMP `49179`, all on localhost.
-`-TelnetAddress 0.0.0.0` exposes **Prod only** on other interfaces; configure
-the firewall before admitting callers. Dev, VNC and QMP remain private.
-Use a VPN or SSH tunnel for remote console access.
+All four Windows ports listen on localhost by default. Callers use 2323
+for Prod or 5555 for Dev. Port 5901 is the VNC console and 49179 is QEMU's
+control port. To open Prod to other machines, use `-TelnetAddress 0.0.0.0`
+during setup and allow the Prod port through your firewall. Dev, VNC and
+QEMU control stay on localhost. For remote console access, use a VPN tunnel
+or SSH port forwarding to the localhost VNC listener.
 
-For another instance, supply `-ServiceName`, `-OutputDirectory`, `-ProdPort`,
-`-DevPort`, `-VncPort`, and `-QmpPort`. Give it a separate working disk and four
-unused ports. Guest sockets stay at Prod 23 and Dev 5555.
-
-The local `environment.json` holds these settings. The service uses a protected
-copy under `%ProgramFiles%\<ServiceName>`. Change its configuration and XML
-command line together while stopped; changing the launcher copy alone does
-not update an installed service.
+If you want a second Mac running alongside this one, give it its own disk,
+service name, config directory and host ports. The setup arguments are
+`-ServiceName`, `-OutputDirectory`, `-ProdPort`, `-DevPort`, `-VncPort`, and
+`-QmpPort`. Inside each Mac, Public Address can still listen on 23 and 5555.
 
 ## Install the service
 
-Finish account setup and check both BBS installations. Shut down the Mac before
-switching from the desktop launcher to the service. In administrator PowerShell:
+After you've made a call and can reach Finder over VNC, shut down the Mac
+from Finder and wait for the QEMU window to close. You're about to give
+the Windows service the same disk you were running on the desktop.
+Open an administrator PowerShell window and run the installer.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\PublicAddressVM\Install-Service.ps1" -Enable
 ```
 
-Without `-Enable`, the service is installed disabled. With it, the service
-starts immediately and at Windows boot. Existing services and tasks are never
-overwritten. The installer downloads [WinSW 2.12.0](https://github.com/winsw/winsw/releases/tag/v2.12.0)
-and verifies its pinned SHA-256.
+With `-Enable`, the service starts now and again when Windows boots. Leave
+that switch off to install it disabled. The installer downloads and verifies
+[WinSW 2.12.0](https://github.com/winsw/winsw/releases/tag/v2.12.0). It
+puts its own configuration in `%ProgramFiles%\PublicAddressVM`. If you
+later change the service's paths or ports, stop it first and update both
+its configuration and its XML command line.
 
-The watchdog starts **paused**. Check VNC, Telnet and Prod autostart, then resume:
+The watchdog starts **paused**. Once Prod answers a call under the service,
+remove the maintenance file to let the watchdog take over.
 
 ```powershell
 Remove-Item -LiteralPath "$env:ProgramData\PublicAddressVM\maintenance"
 ```
 
-Create that marker again before planned maintenance. The task runs at boot
-and once a minute. A missing QEMU process triggers recovery. Three failed BBS
-checks after a three-minute boot grace period trigger a powerdown request and
-service restart. It requires the real `USERNAME` prompt; an open TCP socket
-does not establish health. A three-minute cooldown prevents restart loops.
-An unrelated VM does not suppress this instance's recovery.
-
-State and logs are in `%ProgramData%\PublicAddressVM`. Substitute your service
-name when using another instance.
+Once a minute the watchdog looks for QEMU and calls Prod as far as the
+`USERNAME` prompt. A missing VM triggers recovery on that check. A Mac
+that's running gets three minutes to boot, then three failed calls before
+the watchdog restarts the service. It leaves at least three minutes between
+restart attempts. Recovery restarts the whole Mac, so put the maintenance
+file back whenever you take the board down on purpose. The watchdog log
+and state are under `%ProgramData%\PublicAddressVM`. Substitute your
+service name in these paths if you've chosen a different one.
 
 ## Deploying modules
 
-Compiler and receiver source live in
-[PublicAddressBBS-source](https://github.com/PublicAddressBBS/PublicAddressBBS-source).
-Start the Windows deployment listener first, then manually launch the matching
-guest receiver. Receivers never belong in Startup Items.
+The Mac desktop in the prepared image has **PA Module Receiver** for Dev
+and **PA Prod Receiver** for Prod. Start Deploy on Windows and wait for
+`Host listening on port` before you quit the board you're updating and
+open its receiver. The receiver connects back to Windows, installs the
+files, and quits. Keep both receivers out of Startup Items.
 
-The prepared guest already has both applets. For your own guest, transfer
-`receivers/PA Module Receiver.bin` and `receivers/PA Prod Receiver.bin`, expand
-them with StuffIt Expander and keep the resulting applications on the desktop.
-These use QEMU's host address `10.0.2.2`, Dev broker 18082 and Prod broker 18083.
-For a different host or broker port, use `Prepare-Guest.ps1` in the source
-repository to generate and compile matching receiver source.
+For a Mac you've set up yourself, transfer the two `.bin` files from
+`environment/receivers/`, expand them with StuffIt Expander on the Mac, and
+put the applications on the desktop. They reach Windows at `10.0.2.2` on
+port 18082 for Dev or 18083 for Prod. If you use a different host or port,
+generate the matching receiver with `Prepare-Guest.ps1`.
+[Source and build guide](https://github.com/PublicAddressBBS/PublicAddressBBS-source/blob/main/docs/COMPILING.md)
 
-The build/deploy wrapper holds a maintenance lease for `PublicAddressVM`.
-For another instance, set `watchdogDirectory` in each applicable source target
-to its runtime directory, such as `%ProgramData%\PAReduxTest`. Environment
-variables are expanded. The lease releases even after a deployment error.
+Deploy pauses the watchdog while a local installation is underway. For a
+custom service name, set `watchdogDirectory` on the corresponding build
+targets to the service's runtime directory, for example
+`%ProgramData%\PAReduxTest`. That way Deploy pauses the Mac you're working on.
 
-See [Running Your BBS](../running-your-bbs.md) for installation and operation.
+## What's in this directory
+
+| File | When you'll use it |
+| --- | --- |
+| `New-Environment.ps1` | Set up a working disk, local ports, VNC password, and optional desktop shortcut. |
+| `Start-VM.ps1` | Start QEMU in a window or add `-Headless` to use VNC. |
+| `Environment.ps1` | Shared settings used by the launcher and installer. |
+| `Install-Service.ps1` | Install the Windows service and its scheduled watchdog task. |
+| `Watch-BBS.ps1` | The script Windows runs to check on the board. |
+| `receivers/*.bin` | Install the two Mac receiver applications on another guest. |
+| `Verify-Release.py` | Check the expanded BBS files in a distribution checkout. |
 
 ## Guest pointer driver
 
-The prepared guest uses [USB Tablet INIT pre-release 5](https://github.com/kanjitalk755/macos9-usb-tablet/releases/tag/pre-release5)
-by kanjitalk755, installed in System Folder:Extensions. Its
-[MIT notice](licenses/USBTabletINIT-MIT.txt) accompanies the environment.
-The launcher supplies `-device usb-tablet`; keep `-machine mac99` without
-`via=pmu`. This is the extension-based driver, not a firmware-loader setup.
+The image uses [UTM's Mac OS 9.2.1 disk](https://github.com/utmapp/vm-downloads/releases/tag/mac-os-9.2.1)
+with [USB Tablet INIT pre-release 5](https://github.com/kanjitalk755/macos9-usb-tablet/releases/tag/pre-release5)
+installed in **System Folder > Extensions**. The launcher supplies
+`-device usb-tablet` on a `mac99` machine without `via=pmu`. If the pointer
+in VNC and the one on the Mac disagree about where you clicked, check both
+the guest extension and the QEMU device. [Driver license](licenses/USBTabletINIT-MIT.txt)
 
-The clean base comes from [UTM's Mac OS 9.2.1 release](https://github.com/utmapp/vm-downloads/releases/tag/mac-os-9.2.1).
-Release checksums identify the final prepared disk, separately from that base.
-
-## Release checks
-
-We made calls to both boards, tried a module change, and checked that Prod
-came back on its own after the app and the Mac stopped.
-[What we tried before release](validation.md)
+[Running Your BBS](../running-your-bbs.md) · [Release checks](validation.md)

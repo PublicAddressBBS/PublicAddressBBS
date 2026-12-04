@@ -1,14 +1,16 @@
 # Running Your Public Address BBS
 
-The easiest way to get to know your new board is to be its first caller.
-With Public Address Redux v1.1 running on the Mac, you can connect from a
-Telnet client, register a handle, and see the same welcome screen and
-main menu your callers will see. Leave yourself a message while you're
-there. It gives you something to look for when you call back.
+For the first call, give yourself a good view of both ends of the line.
+Leave Public Address open on the Mac desktop and open your favourite ANSI
+terminal alongside it on Windows. When you connect, you'll see the port
+pick up the call on the Mac and the board ask for your name in the terminal.
+That's a handy arrangement to keep while you're setting up. When a prompt
+looks odd to a caller, you can see exactly which prompt they mean.
 
-Once you can log in again, you've got a working board to build on. The
-rest of the guide covers running it in the background on Windows and
-setting up a separate Dev board for your own changes.
+You'll find two copies of the board in the prepared setup. **Prod** is the
+one your callers use. **Dev** has its own users, messages and preferences,
+so you can spend an evening getting a menu just right while people are
+still using the old one on Prod.
 
 ## On This Page
 
@@ -25,36 +27,29 @@ setting up a separate Dev board for your own changes.
 
 ### Choose Your Starting Point
 
-Choose one of the two downloads:
+If you already have a networked Mac OS 9 guest, get the StuffIt archive
+and follow the Finder instructions below. [Public Address Redux v1.1](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1)
 
-| Download | Use it when |
-|----------|-------------|
-| [publicAddress-redux-v1.1.sit](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1) | You already have a working Mac OS 9 installation and want to add the BBS. |
-| [publicAddress-qemu-v1.1.zip](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/qemu-v1.1) | You want to start with the guest, BBS folders and receivers already set up. |
-
-Already running the prepared image? The ports are set. Jump ahead to
-[Make Your First Call](#make-your-first-call), then give the board a name under
-**Sysop > System Preferences**.
+If you're starting from Windows, get the prepared Mac OS 9 disk and skip
+ahead to [Starting from the Prepared Image](#starting-from-the-prepared-image).
+The BBS, its Telnet ports and both deployment receivers are already set up.
+[QEMU Environment v1.1](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/qemu-v1.1)
 
 ### Install into Your Own Guest
 
-You need a bootable Mac OS 9 guest with networking, a compatible StuffIt
-expander, and a way to transfer the archive into it. Windows runs the emulator;
-the Mac does the unpacking.
+Transfer `publicAddress-redux-v1.1.sit` to the Mac and open it there with
+StuffIt Expander. Classic Mac applications keep part of their contents in
+a resource fork, which StuffIt restores when it unpacks the archive.
 
-1. Transfer the BBS archive into Mac OS 9 and expand it there.
-2. On the Mac desktop, create a folder named **PublicAddress**. Inside it,
-   create **Prod** and **Dev**.
-3. Put a complete copy of the expanded distribution in each folder. The BBS
-   application, `Files` and `Modules` must be directly inside Prod or Dev,
-   rather than inside another enclosing distribution folder.
-4. Name the Prod application **Public Address (FAT)** and the Dev application
-   **Public Address Dev**. Distinct application names let you select the right
-   running copy when both are open.
-5. Keep each installation's files together. Dev gets its own preferences,
-   users and message data; do not point it at Prod's live data.
-
-Your Mac desktop should contain:
+1. In Finder, create a folder called **PublicAddress** on the desktop, with
+   two folders inside it called **Prod** and **Dev**.
+2. Copy the *contents* of the expanded archive folder into each. When you
+   open Prod, you should see the application alongside **Files** and
+   **Modules**. If all you see is another enclosing folder, go down one
+   level and move its contents up.
+3. Leave the Prod application named **Public Address (FAT)**. Rename the
+   application in Dev to **Public Address Dev**. You'll appreciate the
+   distinction the first time both appear in the Mac's application menu.
 
 ```text
 PublicAddress:
@@ -70,206 +65,189 @@ PublicAddress:
         ...other distribution files...
 ```
 
-Prod is where your callers land. Dev is where you can try a new welcome
-screen, move a menu around, and see what happens. Give each board its own
-port so you can call them both.
+Keep two complete sets of files, including separate copies of the
+preferences and user data. Next, [set the Telnet ports](#set-the-telnet-ports)
+so you can call each board by its own number.
 
 ### Starting from the Prepared Image
 
-Expand the environment ZIP into a working directory. Keep a separate untouched
-copy of its disk. The image has the Prod and Dev folders above, the Redux
-application, and both deployment receivers. Install QEMU for Windows, then use
-the [environment setup](environment/readme.md) to point the launcher at your
-working disk and generate your own VNC password. Set up your BBS identity and
-accounts before inviting callers.
+Install QEMU for Windows with its PowerPC emulator, then expand
+`publicAddress-qemu-v1.1.zip`. Keep a spare copy of `disk-0.qcow2` and
+choose a home for your working disk. This is the disk that will hold your
+callers' accounts and messages as the board grows.
 
-Prod starts with Mac OS 9. Start Dev manually. Neither deployment receiver
-runs at startup.
+From the extracted ZIP directory, run these commands in PowerShell. Give
+the first command the actual path to your working disk.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\environment\New-Environment.ps1 -DiskPath 'D:\BBS\disk-0.qcow2' -DesktopShortcut
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\PublicAddressVM\Start-VM.ps1"
+```
+
+Setup creates the desktop shortcut and your own VNC password. The second
+command boots the Mac. Prod opens through its Startup Items alias. Once
+its MacTCP/Telnet port is waiting for a caller, you're ready to
+[make your first call](#make-your-first-call). Leave Dev closed for now.
+For a different QEMU path or Windows port, see the [launcher options](environment/readme.md).
 
 ## Configuring Public Address
 
 ### Set the Telnet Ports
 
-You'll see one port in Public Address and another in your terminal. QEMU
-passes the call from the Windows port to the Mac socket in this table.
+If you're configuring your own Mac, start with Prod. Windows answers the
+Telnet call and QEMU passes it along to the guest. With the usual setup,
+you dial **2323** in your Windows terminal while Public Address listens
+on **23** inside the Mac. Dev uses **5555** on both sides.
 
-| Installation | Mac guest socket | Windows listening port | Build target |
-|--------------|------------------|------------------------|--------------|
-| Prod | `23` | `2323` | `prod` |
-| Dev | `5555` | `5555` | `local-dev` |
+| Board | Socket in Public Address | Port on Windows | Build target |
+|-------|--------------------------|-----------------|--------------|
+| Prod | 23 | 2323 | `prod` |
+| Dev | 5555 | 5555 | `local-dev` |
 
-Configure one installation at a time:
+In Public Address's port window, select the MacTCP/Telnet port. If you need
+to create one, use **Ports > Add Port**. With the port closed and no callers
+on it, open **Ports > Port Prefs** and set **Network socket** to the Mac
+socket in the table. Save the preferences and reopen the port, or quit and
+relaunch the application. Once Prod shows it is waiting, repeat for Dev.
 
-1. Open its Public Address application.
-2. Select its MacTCP/Telnet port in the BBS port window. If there is no suitable
-   port yet, use **Ports > Add Port** to configure one.
-3. Use **Ports > Port Prefs** and set the TCP **Network socket** to the value
-   in the table. Make this change while that port has no callers and is closed.
-4. Save the preferences and reopen the port, or quit and relaunch that BBS.
-5. Check that it is waiting for a connection, then repeat for the other copy.
-
-For QEMU user networking, the corresponding forwarding rules are:
+If you assemble the QEMU command line yourself, add these forwards to its
+existing user-network options and restart the VM for them to take effect.
 
 ```text
 hostfwd=tcp:127.0.0.1:2323-10.0.2.15:23
 hostfwd=tcp:127.0.0.1:5555-10.0.2.15:5555
 ```
 
-These belong in the launcher's existing user-network configuration. Keep its
-other network options. Changing Public Address's socket alone does not update
-QEMU's forwarding rule, and changing the forwarding rule requires a VM restart.
-
-The examples listen on the Windows computer only. To admit callers from another
-machine, deliberately configure the intended host interface and firewall rule.
-Keep Dev, VNC, QMP and deployment listeners private; expose only the BBS service
-you intend callers to reach.
-
-### Make the Board Yours
-
-Open **Sysop > System Preferences** and give the board a name. Set your
-sysop identity, new-user access and call limits while you're there.
-After your first call, open **Sysop > User List** to check your new account
-and give it the access you want.
+These addresses give you a board you can call from your Windows PC. When
+you're ready to invite callers from other machines, configure the Prod
+listen address and firewall for the network you intend to serve. Keep Dev,
+VNC, QMP and the deployment listeners private. [Windows network setup](environment/readme.md#ports-and-separate-instances)
 
 ### Make Your First Call
 
-Create two entries in your ANSI-capable BBS terminal:
+In your BBS terminal's dialing directory, add **Public Address Prod** as a
+Telnet entry for `127.0.0.1`, port `2323`. Add **Public Address Dev** on
+port `5555` while you're there. Seeing the board's name in the directory
+beats trying to remember which port you dialled last time.
 
-| Entry | Host | Port |
-|-------|------|------|
-| Public Address Prod | `127.0.0.1` | `2323` |
-| Public Address Dev | `127.0.0.1` | `5555` |
+1. **Call Prod.** When the terminal shows `USERNAME`, enter `NEW` and pick
+   a handle. Answer the registration questions, select ANSI if your terminal
+   supports it, and enter your password twice. On a fresh board you'll see
+   that Public Address has assigned you user number 1.
+2. **Leave the sysop a note.** If the feedback editor opens, this is a
+   convenient place to tell your future self how that first call looked.
+   You can also type `/ABORT` to skip the note. Continue to the main menu,
+   press **G** for Goodbye, and confirm the disconnect.
+3. **Call back using your handle.** Your password should take you through
+   to the main menu with the screen settings you chose. If you want a
+   second place to experiment, open **Public Address Dev** on the Mac
+   and call the Dev entry. You'll register there separately.
 
-1. Open Public Address on the Mac and connect your terminal.
-2. At `USERNAME`, type `NEW` and pick a handle. Answer the setup questions,
-   choose ANSI if your terminal supports it, and enter your password twice.
-   On a fresh board, that gives you user number 1. If the board asks for
-   feedback, you can leave a note or type `/ABORT` to move on.
-3. At the main menu, check that the colours look right and the keys do what
-   you expect. Press **G** for Goodbye and confirm.
-4. Call back and sign in with your new handle. When you're ready to try Dev,
-   start its application and register there too. Each board keeps its own
-   accounts.
+### Make the Board Yours
+
+You may have noticed `<Name of your BBS goes here>` when you called.
+That's text in **Files > ASCII Welcome** and **Files > ANSI Welcome**.
+Edit both copies on the board you're setting up, keeping the ANSI colour
+codes around the words you change. Call back to see how the name looks
+on an 80-column screen.
+
+Under **Sysop > System Preferences**, check the settings your callers
+will start with, including access and call limits. Open **Sysop > User List**, find the handle
+you just registered, and give your own account the privileges you want.
+User number 1 tells you who called first. Access is a separate setting.
 
 ## Setting Up the Services and Watchdog
 
-Once you can call both boards, you can leave Prod running while you get on
-with the rest of your day. Windows can start the Mac for you, and the
-watchdog can bring it back if the board stops answering.
+When Windows starts unattended there are two jobs to take care of. Windows
+has to boot the Mac, and the Mac has to open Public Address. You can check
+each from the desktop before you leave the board to look after itself.
 
 ### Let Prod Start with the Mac
 
-In Finder, make an alias to the application in `PublicAddress:Prod:` and place
-it in **System Folder:Startup Items**. Name the alias **Public Address Prod**.
-Leave Dev out of Startup Items.
+The prepared image already has an alias named **Public Address Prod** in
+**System Folder:Startup Items**. On your own guest, make that alias in
+Finder from **PublicAddress:Prod:Public Address (FAT)** and place it in
+Startup Items. Start Dev by hand when you need it. The two deployment
+receivers also stay on the desktop for manual use.
 
-Check the alias after replacing or moving the Prod application. An alias can
-continue following an old application moved into a backup folder. Recreate it
-against the installed application when replacing the host.
+If you replace the Prod application, remake its startup alias. Finder is
+quite good at following an application you've moved. That includes the
+old copy you carefully put away in a backup folder.
 
 ### Run QEMU as a Windows Service
 
-The tested arrangement uses a Windows service named **PublicAddressVM**, with
-WinSW supervising QEMU. It runs automatically and uses `-display none`, so no
-QEMU desktop window needs to stay open. VNC still provides the Mac screen.
+After checking that you can start the Mac with the launcher and call Prod,
+shut down Mac OS 9 and wait for QEMU to exit. The service will open the same
+working disk, so only one launcher can own it at a time. If you're using
+your own disk, set up the launcher first as described under
+[Starting from the Prepared Image](#starting-from-the-prepared-image).
 
-Prepare your working disk with the portable setup script:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\environment\New-Environment.ps1 -DiskPath 'D:\BBS\disk-0.qcow2' -DesktopShortcut
-```
-
-It writes local configuration and a new VNC password under
-`%LOCALAPPDATA%\PublicAddressVM`. After checking manual startup, shut down the
-Mac and run the following in an administrator PowerShell window:
+Run this command from an administrator PowerShell window.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\PublicAddressVM\Install-Service.ps1" -Enable
 ```
 
-The watchdog starts paused. Verify Prod autostart and a Telnet connection,
-then remove `%ProgramData%\PublicAddressVM\maintenance`. See
-[the environment instructions](environment/readme.md) for custom paths,
-separate instances and the individual scripts.
-
-The service and desktop launcher must agree on these settings:
-
-| Setting | Reference setup |
-|---------|-----------------|
-| Service name | `PublicAddressVM` |
-| Startup type | Automatic |
-| QEMU executable | `qemu-system-ppc.exe` |
-| Disk | Your working QCOW2 image, with an explicit working directory |
-| Prod forward | Windows `2323` to guest `23` |
-| Dev forward | Windows `5555` to guest `5555` |
-| Private QMP control socket | `127.0.0.1:49179` |
-| Private VNC listener | `127.0.0.1:5901` |
-
-Install the service with administrator rights. Start it, connect through VNC,
-and check that Mac OS 9 boots and Prod opens by itself. Then make a terminal
-connection. Do not run the desktop launcher against the same disk while the
-service is using it.
+The installer starts **PublicAddressVM** and sets it to start at Windows
+boot. QEMU runs in the background. You can watch the Mac come up over
+[VNC](#configuring-vnc), then call Prod as usual. With the defaults, its
+Windows port is 2323, Dev is 5555, VNC is 5901, and QMP is 49179.
 
 ### Add the Watchdog
 
-The **PublicAddressVM Watchdog** scheduled task runs as SYSTEM at startup
-and every minute. Its protected PowerShell script lives under
-`C:\Program Files\PublicAddressVM`. State and logs live under
-`C:\ProgramData\PublicAddressVM`.
+The service installer also sets up **PublicAddressVM Watchdog**, a Windows
+scheduled task running as SYSTEM at startup and once a minute. It begins
+paused, giving you time to check the first boot. When Prod is taking
+calls, remove the pause file to let the watchdog take over.
 
-It checks that QEMU is running and makes a short call to Prod. When it sees
-`USERNAME`, it hangs up. Your caller accounts and quotas stay out of it.
+```powershell
+Remove-Item -LiteralPath "$env:ProgramData\PublicAddressVM\maintenance"
+```
 
-| Observation | What happens |
-|-------------|--------------|
-| Service or its QEMU process is absent | Recovery is requested on that check. |
-| Prod answers | The failure count resets. |
-| Prod fails three consecutive checks | The watchdog requests guest powerdown, then restarts the VM service. |
-| Guest has just started | A three-minute boot grace allows startup to finish. |
-| A restart has just been attempted | A three-minute cooldown limits repeated recovery attempts. |
-| Maintenance or deployment is active | Recovery pauses. |
+The watchdog makes the same distinction a caller would. QEMU can be
+running while Public Address is sitting at a dialog, so it connects to Prod
+and waits for `USERNAME`. As soon as it sees the prompt, it hangs up and
+clears the failure count without logging into an account.
 
-Only Prod is monitored. A recovery restarts the whole guest, so it also
-interrupts Dev and any active callers. There is no resident guest API in this
-setup that restarts just the BBS. Deployment receivers are separate tools and
-must stay out of Startup Items.
-
-The installer starts with recovery paused so you can make a call and check
-that the board is ready. When you test recovery, call in again after the
-restart and look for the login prompt.
+If QEMU is gone, the watchdog requests a service restart on that check.
+If the Mac is still running but Prod fails three checks in a row, the
+watchdog requests guest powerdown and restarts the service. A fresh boot gets
+three minutes to settle, and a three-minute cooldown separates recovery
+attempts. Recovery restarts the **whole Mac**, which drops any callers on
+either board. Prod opens again automatically. Reopen Dev when you need it.
 
 ### Allow an Unattended Restart
 
-Mac OS 9 can stop after an improper shutdown at a Disk First Aid confirmation,
-even after verification finishes successfully. That prevents the Prod startup
-alias from running.
+After a rough shutdown, Disk First Aid can finish checking the disk and
+then wait for somebody to click a confirmation. As far as a caller is
+concerned the board is still down, because Finder hasn't reached Startup
+Items yet.
 
-The reference setup opens **Apple menu > Control Panels > General Controls**
-and clears **Check disk if computer was shut down improperly**. This disables
-the automatic disk check itself. It is not a separate switch for hiding the
-confirmation. Disk First Aid remains available for manual checks.
-
-If you keep automatic checks enabled, plan for manual intervention after an
-improper shutdown. The prepared environment has automatic disk checks disabled.
-Always shut down normally for planned maintenance.
+On the prepared image, **Check disk if computer was shut down improperly**
+is cleared under **Apple menu > Control Panels > General Controls**. Use
+that setting if you want the same unattended behaviour on your own guest.
+It disables the automatic check itself. Disk First Aid is still there for
+manual checks, and a normal Mac shutdown is still the way to end planned
+maintenance.
 
 ### Pause for Maintenance
 
-On a machine with the watchdog installed:
+If you mean to take the board down, tell the watchdog before you quit Prod.
+Create its pause file in PowerShell, then remove it after you've called the
+board and checked that it's back.
 
 ```powershell
-# Pause before intentionally stopping the BBS or VM.
+# Before taking the board down
 Set-Content C:/ProgramData/PublicAddressVM/maintenance 'Planned maintenance'
 
-# Resume after the board is running again.
+# After the board is back
 Remove-Item C:/ProgramData/PublicAddressVM/maintenance
 ```
 
-The build/deploy command also holds a temporary maintenance lock while it works
-with a local guest. For a longer maintenance session, use the marker above;
-that keeps recovery paused after the deployment command finishes.
-
-To inspect the service and watcher:
+The build tools hold a separate lock during a local deployment. If you
+intend to keep the board down afterwards, use the pause file as well. To
+see the last check or find out why a restart occurred, look at the service
+state and the watchdog's log.
 
 ```powershell
 Get-Service PublicAddressVM
@@ -279,204 +257,180 @@ Get-Content C:/ProgramData/PublicAddressVM/watchdog.log -Tail 20
 
 ## Configuring VNC
 
-VNC gives you the Mac desktop while QEMU runs headless. The VNC server is part
-of QEMU on Windows; this setup does not install a VNC server inside Mac OS 9.
+VNC is how you get back to Finder when the Mac is running as a Windows
+service. QEMU supplies the VNC server, and the setup script puts your
+generated password in `%LOCALAPPDATA%\PublicAddressVM\vnc-password.txt`.
+Keep that file private.
 
-The reference launcher uses a private password file and these QEMU options:
+In Remote Desktop Manager, add a **VNC** connection to `127.0.0.1`, port
+`5901`. Leave the username blank and use the password from the file.
+Once connected, try opening the Apple menu and selecting an icon on the
+far side of the screen. Both clicks should land right under the pointer.
+
+If you're building your own launcher, QEMU display `:1` gives you TCP port
+5901. Supply the path to your private password file in place of the example.
 
 ```text
 -object secret,id=vncpass,file="C:\YourPrivateConfig\vnc-password.txt"
 -vnc 127.0.0.1:1,password-secret=vncpass
 ```
 
-Replace the example path with your own. Set a new VNC password for your
-installation and keep the password file out of Git and release downloads.
-QEMU display `:1` corresponds to TCP port `5901`.
-
-In Remote Desktop Manager, create a VNC entry with:
-
-| Field | Value |
-|-------|-------|
-| Host | `127.0.0.1` |
-| Port | `5901` |
-| Username | Leave blank for this QEMU VNC setup |
-| Password | The password you configured locally |
-
-Save the entry and reconnect to confirm it works. A local VNC connection
-controls the guest display; it does not replace a caller's Telnet connection.
-
-For mouse alignment, the tested guest uses **USB Tablet INIT pre-release 5**
-and QEMU's `-device usb-tablet` with `-machine mac99`. The tested configuration
-does not use `via=pmu`. The prepared image includes the matching extension;
-when building your own image, install it in **System Folder:Extensions** and
-perform a cold boot before checking pointer alignment.
+The prepared image uses **USB Tablet INIT pre-release 5** with QEMU's
+`-machine mac99` and `-device usb-tablet`. On your own Mac OS 9 disk,
+put the extension in **System Folder:Extensions**, use the same machine
+settings without `via=pmu`, and give the Mac a cold boot.
 
 ## Setting Up Your Build Environment
 
-When you want to change what the board does, start with something you can
-check in one call. The text ChatRoom shows for `/help`, for instance, lives
-in `ShowHelp` in `modules/ported/ChatRoom.p`. Changing one line there gives
-you a quick way to check that the edit you made on Windows is the one you
-see when you call Dev.
+Suppose a caller has found ChatRoom and can't remember how to page a
+friend. The line they see when they type `/help` is plain text in a
+Pascal procedure called `ShowHelp`. You can change that line on Windows
+and see the result on Dev in a single call.
 
-Clone the development repository on Windows and open its folder in VS Code:
+Clone the source repository on Windows and open its folder in VS Code.
 
 ```powershell
 git clone https://github.com/PublicAddressBBS/PublicAddressBBS-source.git
 cd PublicAddressBBS-source
 ```
 
-If Git is not installed yet, download and expand the repository's source ZIP
-instead; the setup script below installs the missing development tools.
-
-From that repository's root, run:
+If this PC doesn't have Git yet, expand the source repository's ZIP and
+open that folder instead. From the repository root, run the setup script.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\cross-build\Install-DevEnvironment.ps1
 ```
 
-Setup installs missing Git, PowerShell and VS Code tools, prepares the pinned
-MPW Pascal toolchain, and checks a local build. The guest does not need to run
-for compilation. Open a new terminal if setup asks you to refresh its PATH.
+Setup installs the missing Windows tools, prepares MPW Pascal, and checks
+a build. Open a new terminal if setup asks you to refresh your PATH. In
+`modules/ported/ChatRoom.p`, find `ShowHelp` and change the words
+`Page an online user.` to an example a caller can actually type, such as
+`Try /page Alex Are you around?` Keep the text between the Pascal quotes.
 
-Edit the maintained Pascal in `modules/ported`. Then use PowerShell 7:
+Save your edit and build ChatRoom from a PowerShell 7 terminal.
 
 ```powershell
-./build.ps1 Status
-./build.ps1 Build
 ./build.ps1 Build -Module ChatRoom
 ```
 
-`Status` is an offline report of changes and prior deployments. `Build` compiles
-and packages modules without contacting the guest. Output goes into
-`cross-build/out`; it is generated locally and stays out of Git.
-
-The compiler packages classic Mac resources and code into MacBinary files.
-Use those packages and the receiver; dragging a Pascal source file into the
-guest's Modules folder does not install a runnable module.
-
-If you're working on the Public Address application itself, use the
-separate host packaging steps. [Building and deploying](https://github.com/PublicAddressBBS/PublicAddressBBS-source/blob/main/docs/COMPILING.md#host-release)
+The package lands in `cross-build/out` with its code and Mac resources
+together. The Mac can be off while you work. Use `./build.ps1 Status` to
+check what has changed, or `./build.ps1 Build` to build the full module set.
+The Public Address application itself has its own [host build instructions](https://github.com/PublicAddressBBS/PublicAddressBBS-source/blob/main/docs/COMPILING.md#host-release).
 
 ## How to Deploy
 
 ### Prepare the Receivers Once
 
-The prepared image has **PA Module Receiver** and **PA Prod Receiver** on its
-desktop. For your own Mac, expand the supplied MacBinary applets. If you
-changed the Windows host address or deployment ports, generate a receiver
-that matches. [Receiver setup](environment/readme.md#deploying-modules)
+Look on the prepared Mac desktop for **PA Module Receiver** and **PA Prod
+Receiver**. The first installs modules on Dev, the second on Prod. If
+you're using this image with the default Windows ports, you're ready to
+[try your change on Dev](#try-a-change-on-dev).
 
-To generate the Dev receiver on Windows:
+On your own guest, expand the supplied MacBinary applets with StuffIt
+Expander and keep the resulting applications on the desktop. The receivers
+connect back to Windows at `10.0.2.2`, QEMU's address for the host when
+using its built-in user networking. [Receiver files and ports](environment/readme.md#deploying-modules)
+
+If you've chosen a different broker address or port, use the source
+repository to generate a matching receiver. Start with Dev.
 
 ```powershell
 ./cross-build/Prepare-Guest.ps1 -Target local-dev
 ```
 
-Transfer `cross-build/out/bootstrap/Receiver.txt` into Mac OS 9. Open its text
-in Script Editor, compile it, and save it as an **Application** with **Stay
-Open** selected. Name it exactly **PA Module Receiver**.
+Transfer `cross-build/out/bootstrap/Receiver.txt` to Mac OS 9. Open the text
+in Script Editor, compile it, and save it as an **Application** with
+**Stay Open** selected. Name it **PA Module Receiver**. Once you've saved
+Dev, repeat with `-Target prod` and save it as **PA Prod Receiver**. Windows
+reuses the output directory each time you generate receiver source.
 
-Repeat with `-Target prod` and save that application as **PA Prod Receiver**.
-The default output folder is reused, so transfer/save the first generated
-source before generating the second. Keep both applications on the desktop
-or with their corresponding installations, outside Startup Items.
-
-You can add `-Serve` to offer the source at `http://10.0.2.2:18084/` to the
-QEMU guest. Stop that temporary server with Ctrl+C when finished.
-
-The addresses have different jobs:
-
-| Port | Purpose |
-|------|---------|
-| `2323` / `5555` | Caller connections to Prod / Dev |
-| `18082` | Dev deployment listener on Windows |
-| `18083` | Prod deployment listener on Windows |
-| `18084` | Temporary receiver setup web server |
-
-The guest fetches deployment jobs from Windows using `10.0.2.2` with QEMU's
-user networking. The receiver initiates the connection. Windows cannot ask a
-stopped receiver to launch itself.
+You can add `-Serve` to offer the generated source to the guest at
+`http://10.0.2.2:18084/`. Stop that temporary server with Ctrl+C when you're
+done. For daily use the Windows deployment listener is on **18082** for Dev
+and **18083** for Prod. Start it before opening the matching receiver.
+Both receivers stay out of Startup Items.
 
 ### Try a Change on Dev
 
-1. Save your Pascal changes. If you need a longer maintenance window, pause
-   the watchdog first.
-2. On Windows, run:
+In the source repository on Windows, start the deployment for ChatRoom.
+Deploy also builds the module if you've edited it since the last build.
 
-   ```powershell
-   ./build.ps1 Deploy -Target local-dev -Module ChatRoom
-   ```
+```powershell
+./build.ps1 Deploy -Target local-dev -Module ChatRoom
+```
 
-3. When PowerShell reports `Host listening on port`, quit **Public Address
-   Dev** on the Mac and open **PA Module Receiver**. It connects to the
-   waiting listener and installs the module while Dev is closed. Keep
-   **PA Prod Receiver** closed for this run.
-4. Once Deploy finishes, wait for the receiver and URL Access Scripting
-   to quit.
-5. Reopen Dev and call `127.0.0.1:5555`. If you edited ChatRoom's help text,
-   go into ChatRoom and type `/help` to check the new line.
-6. Remove your maintenance marker when finished, if you created one.
+When the terminal says `Host listening on port`, switch to the Mac, quit
+**Public Address Dev**, and open **PA Module Receiver**. The receiver needs
+Dev's files closed while it backs up the old module and installs the new
+one. Open only the receiver for the board you're updating.
 
-The receiver checks that the target BBS is stopped, checks installed modules,
-backs up files it replaces, and installs the new packages. The build command
-sends changed, unacknowledged or missing modules. Saving a file in VS Code
-does not deploy it; **Ctrl+Shift+B** runs the default Dev deployment task.
+Once Deploy reports completion and both the receiver and URL Access
+Scripting have quit, reopen Dev and call `127.0.0.1:5555`. Enter ChatRoom
+and type `/help`. There should be your new wording beside the page command,
+right where the next caller will need it.
+
+In VS Code, **Ctrl+Shift+B** runs Deploy for the configured target, which
+defaults to Dev. To select just ChatRoom, use the command above.
 
 ### Promote the Change to Prod
 
-After testing Dev, repeat the same sequence with:
+Before replacing a module on a customised board, check whether it keeps
+any of your settings. The next section covers saving those. When you're
+ready to put ChatRoom on the callers' board, choose a quiet moment and
+start the same deployment with the Prod target.
 
 ```powershell
 ./build.ps1 Deploy -Target prod -Module ChatRoom
 ```
 
-Quit Prod and use **PA Prod Receiver**. Restart Prod as soon as the deployment
-finishes and make a caller connection to port 2323. The deployment lock ends
-when the command exits; an explicit maintenance marker remains until you remove it.
+Wait for the Windows listener, quit **Public Address (FAT)** on the Mac,
+and open **PA Prod Receiver**. When the installation has finished and the
+receiver and URL Access Scripting have quit, restart Prod and call port
+2323 to check the change. If you created a maintenance pause file,
+remove it once Prod is answering.
 
-Omit `-Module` to check the complete module set. If you restored a VM snapshot
-or replaced modules by hand, use `-Redeploy` to resend the selected packages.
-Inventory checks establish presence, not an exact hash of the installed guest file.
+Omit `-Module` to check the full set. Deploy sends changed packages,
+packages the receiver has never acknowledged, and modules missing from
+the guest. If you restored an older snapshot or swapped files by hand,
+use `-Redeploy` to send the selected packages again. The inventory sees
+a file with the expected name even if it contains yesterday's version.
 
 ### Preserve Your Settings
 
-Modules can carry preferences and menu definitions in their resource forks.
-Installing a new package can replace those settings. Capture your Dev and Prod
-overrides before rebuilding a customized module; the build guide's
-[Keep local settings](https://github.com/PublicAddressBBS/PublicAddressBBS-source/blob/main/docs/COMPILING.md#keep-local-settings) section explains how.
+Some modules store their menus and preferences inside the module file.
+If you've spent an evening arranging the main menu, installing a fresh copy
+of that module can put the stock menu back. Export your customised module
+and capture its settings for that board before rebuilding. [Keep local settings](https://github.com/PublicAddressBBS/PublicAddressBBS-source/blob/main/docs/COMPILING.md#keep-local-settings)
 
-A module deployment does not replace the Public Address host application or
-update its splash. Host updates use the complete host package and their own
-stopped-application installation step.
+Normal deployments update modules. To replace the Public Address application
+or its splash screen, follow the separate procedure for installing a host
+release with the BBS closed. [Host release instructions](https://github.com/PublicAddressBBS/PublicAddressBBS-source/blob/main/docs/COMPILING.md#host-release)
 
 ## Keeping Your Board Safe
 
-Make a baseline backup once the board works, and make regular backups as it
-gains users and messages. Back up the whole installation, including module
-preferences, user data and message bases. Keep your source changes and local
-deployment overrides too.
+Once callers have registered and left messages, your working disk holds
+the only copy of those accounts and conversations unless you've made a
+backup. Back up the whole BBS installation, including the user files,
+message bases and module preferences. Keep your Pascal changes and the
+settings you've captured on Windows, too.
 
-For a full VM backup, pause the watcher, quit both BBS applications, shut down
-Mac OS 9, and wait for QEMU to exit before copying the disk image. Store the
-backup somewhere separate from the working disk. Start the service and resume
-monitoring afterwards.
-
-Test a restore using a separate working copy. A fresh release image is an
-installation template, not a backup of your board. When upgrading, keep your
-existing data and settings instead of replacing the live installation with an
-empty release tree.
+For a full VM backup, pause the watchdog, quit both boards, shut down the
+Mac normally, and wait for QEMU to exit before copying the disk. Store the
+copy somewhere apart from the working disk, restart the service, and resume
+monitoring once Prod answers. Try a restore on a separate copy. When you
+upgrade, keep the board's data and settings with the installation.
 
 ## Troubleshooting
 
-| Symptom | First things to check |
-|---------|-----------------------|
-| Connection opens, then closes or stays blank | Is the correct BBS running? Is its MacTCP port open? Does its guest socket match the QEMU forward? |
-| Prod works but Dev does not | Dev must be running separately, with its own application name, socket 5555 and Windows forward 5555. |
-| Service says Running but no BBS answers | Connect over VNC. Check guest startup, modal dialogs and the Prod Startup Items alias. |
-| Watchdog restarts during maintenance | Create the maintenance marker before stopping the board. Confirm the deployment wrapper is holding its lock when deploying. |
-| Watchdog never recovers | Check `watchdog.log`, the scheduled task, service permissions, a leftover maintenance marker, or another interactive QEMU process. |
-| Receiver waits or times out | Start the host listener first, use the matching receiver, quit the target BBS, and check the broker address. |
-| Deployment stops with an error | Read `Deploy Receiver:receiver-error.txt` and `session.txt` in the guest. Resolve the cause before starting a new receiver session. |
-| VNC mouse does not line up | Check the guest tablet extension and QEMU USB tablet device, then cold boot. |
-| Guest waits at Disk First Aid after recovery | Review the General Controls disk-check setting and your unattended-startup policy. |
+| What you see | Where to look |
+|---|---|
+| The terminal connects and then goes blank or drops the call | Check the port window in Public Address. The correct board should be running, its MacTCP port open, and its socket should match the guest side of the QEMU forward. |
+| Prod answers but Dev doesn't | Open **Public Address Dev** on the Mac. Check Dev's socket and Windows forward, both 5555 by default. |
+| The Windows service is running but you can't log in | Connect over VNC. Did Finder start the right Prod application, or is a dialog waiting for an answer? |
+| The watchdog restarts the Mac during maintenance | Create the pause file before quitting Prod. For deployments to a custom service, check its target's watchdog directory. |
+| The watchdog leaves a dead board alone | Read `watchdog.log` for the last decision. Check the task, service permissions, a leftover pause file, or an interactive QEMU using the same disk. |
+| The receiver waits and eventually times out | Check the port Windows is listening on, the guest receiver you launched and the address it uses to reach Windows. Quit the target BBS before opening its receiver. |
+| Windows reports a deployment error | Read `Deploy Receiver:receiver-error.txt` and `session.txt` in the guest before starting another session. |
+| The VNC pointer misses what you click | Check the guest tablet extension and QEMU's `usb-tablet` device, then cold boot. |
+| A reboot stops at Disk First Aid | Check the improper-shutdown setting in General Controls if you want the Mac to recover unattended. |
