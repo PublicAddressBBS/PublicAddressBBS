@@ -1,8 +1,9 @@
 # Public Address BBS
 
-Fire up Mac OS 9, open Public Address, and make the first call to your own
-board. Once you've got a handle and a main menu, give the place a name and
-put something in the welcome screen worth calling back for.
+Public Address Redux brings the classic Mac BBS back to Mac OS 9. A fresh
+board is ready for someone to call in, pick a handle, and leave the first
+message. If that someone is you, it's a good chance to see the stock menus
+and welcome screen before you start making the board your own.
 
 ## What's Here
 
@@ -23,6 +24,7 @@ before you start. The guide takes you through the first call on either setup.
 
 ## Working on the Code
 
-Want to teach the board a new trick? The Pascal source and build tools are in
-the companion repository. Try your first change on Dev and call in to see it
-as a caller would. [PublicAddressBBS-source](https://github.com/PublicAddressBBS/PublicAddressBBS-source)
+The companion repository has the Pascal modules and Windows build tools.
+If you've ever wished a menu told new callers a little more, you can try a
+change on Dev and call in to see how it reads on a terminal before you put
+it on Prod. [PublicAddressBBS-source](https://github.com/PublicAddressBBS/PublicAddressBBS-source)

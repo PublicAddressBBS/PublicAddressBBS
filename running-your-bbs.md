@@ -1,12 +1,14 @@
 # Running Your Public Address BBS
 
-Boot the Mac, make a call, and give yourself a handle. By the time you see
-the main menu in colour, you'll have a Public Address board of your own.
-You can give it a name, put up a welcome screen, or head straight for the
-message base and leave yourself a note. Every board needs a first post.
+The easiest way to get to know your new board is to be its first caller.
+With Public Address Redux v1.1 running on the Mac, you can connect from a
+Telnet client, register a handle, and see the same welcome screen and
+main menu your callers will see. Leave yourself a message while you're
+there. It gives you something to look for when you call back.
 
-Start with Public Address Redux v1.1 and a Telnet client. The Windows service,
-VNC, and Pascal tools can wait until after your first call.
+Once you can log in again, you've got a working board to build on. The
+rest of the guide covers running it in the background on Windows and
+setting up a separate Dev board for your own changes.
 
 ## On This Page
 
@@ -311,8 +313,11 @@ perform a cold boot before checking pointer alignment.
 
 ## Setting Up Your Build Environment
 
-You've made a call. Now let's give the board something new to do. Pick one
-small change you can see from a terminal, then build it and try it on Dev.
+When you want to change what the board does, start with something you can
+check in one call. The text ChatRoom shows for `/help`, for instance, lives
+in `ShowHelp` in `modules/ported/ChatRoom.p`. Changing one line there gives
+you a quick way to check that the edit you made on Windows is the one you
+see when you call Dev.
 
 Clone the development repository on Windows and open its folder in VS Code:
 
@@ -350,9 +355,8 @@ The compiler packages classic Mac resources and code into MacBinary files.
 Use those packages and the receiver; dragging a Pascal source file into the
 guest's Modules folder does not install a runnable module.
 
-A module change is the quickest way to try an idea on the board. If you're
-working on the host application itself, the build guide has the separate
-host packaging steps. [Building and deploying](https://github.com/PublicAddressBBS/PublicAddressBBS-source/blob/main/docs/COMPILING.md#host-release)
+If you're working on the Public Address application itself, use the
+separate host packaging steps. [Building and deploying](https://github.com/PublicAddressBBS/PublicAddressBBS-source/blob/main/docs/COMPILING.md#host-release)
 
 ## How to Deploy
 
@@ -404,11 +408,14 @@ stopped receiver to launch itself.
    ./build.ps1 Deploy -Target local-dev -Module ChatRoom
    ```
 
-3. Wait until the host says it is listening. In the guest, quit **Public
-   Address Dev**, then launch **PA Module Receiver**. Run one receiver only.
-4. Wait for the installation acknowledgements and deployment completion.
-5. Confirm the receiver and URL Access Scripting have exited. Start Dev,
-   connect to `127.0.0.1:5555`, and test the changed behavior.
+3. When PowerShell reports `Host listening on port`, quit **Public Address
+   Dev** on the Mac and open **PA Module Receiver**. It connects to the
+   waiting listener and installs the module while Dev is closed. Keep
+   **PA Prod Receiver** closed for this run.
+4. Once Deploy finishes, wait for the receiver and URL Access Scripting
+   to quit.
+5. Reopen Dev and call `127.0.0.1:5555`. If you edited ChatRoom's help text,
+   go into ChatRoom and type `/help` to check the new line.
 6. Remove your maintenance marker when finished, if you created one.
 
 The receiver checks that the target BBS is stopped, checks installed modules,

@@ -1,8 +1,9 @@
 # Running the Mac
 
-Start with a Mac desktop you can see. Once you've made a call to your board,
-you can let Windows start it in the background and use VNC whenever you need
-the desktop back. Grab the disk first and keep a spare copy somewhere safe.
+For your first boot, open the Mac desktop so you can see Public Address
+start and make a test call. Once that works, you can run the Mac as a
+Windows service and use VNC whenever you need to get back to the desktop.
+Keep a spare copy of the disk so you have a fresh starting point.
 [QEMU Environment v1.1](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/qemu-v1.1)
 
 Install QEMU for Windows. Run these commands from the extracted download or
