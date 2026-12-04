@@ -1,10 +1,12 @@
 # Running the Mac
 
-These scripts run the Public Address guest on Windows. Keep the downloaded
-template untouched and point the scripts at a working copy. The disk belongs
-to the separate environment release, not this repository.
+Start with a Mac desktop you can see. Once you've made a call to your board,
+you can let Windows start it in the background and use VNC whenever you need
+the desktop back. Grab the disk first and keep a spare copy somewhere safe.
+[QEMU Environment v1.1](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/qemu-v1.1)
 
-Install QEMU for Windows, then run from this repository:
+Install QEMU for Windows. Run these commands from the extracted download or
+the distribution checkout and point the first one at your working disk:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\environment\New-Environment.ps1 -DiskPath 'D:\BBS\disk-0.qcow2' -DesktopShortcut
@@ -13,7 +15,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Publi
 
 Use `-QemuPath` if QEMU is not under `C:\Program Files\qemu`. Configuration
 goes in `%LOCALAPPDATA%\PublicAddressVM`. Setup generates a private VNC password
-in `vnc-password.txt` there. It does not copy the disk or start a service.
+in `vnc-password.txt` there. The second command opens the Mac desktop.
 
 | Script | Job |
 |--------|-----|
@@ -105,8 +107,6 @@ Release checksums identify the final prepared disk, separately from that base.
 
 ## Release checks
 
-The clean installation was tested on disposable copies: first accounts and
-logins on both boards, VNC authentication and pointer alignment, native receiver
-deployment, and automatic recovery from a stopped BBS and a stopped VM.
-The independent StuffIt installation also passed registration and login.
-See [the validation record](validation.md) for the executed checks and scope.
+We made calls to both boards, tried a module change, and checked that Prod
+came back on its own after the app and the Mac stopped.
+[What we tried before release](validation.md)

@@ -1,15 +1,12 @@
 # Running Your Public Address BBS
 
-Ready to put a classic Mac BBS back on the air? Start with a working Mac OS 9
-guest, install Public Address, and make your first call. Once that works, you
-can leave it running in the background and start making the board your own.
+Boot the Mac, make a call, and give yourself a handle. By the time you see
+the main menu in colour, you'll have a Public Address board of your own.
+You can give it a name, put up a welcome screen, or head straight for the
+message base and leave yourself a note. Every board needs a first post.
 
-This guide uses Windows for QEMU, remote access and development. Public Address
-runs inside Mac OS 9. You do not need the compiler to run a packaged BBS; the
-build environment comes later, when you want to change its modules.
-
-This guide accompanies Public Address Redux v1.1. The BBS archive and prepared
-QEMU environment have separate downloads; both use the same maintained modules.
+Start with Public Address Redux v1.1 and a Telnet client. The Windows service,
+VNC, and Pascal tools can wait until after your first call.
 
 ## On This Page
 
@@ -33,26 +30,9 @@ Choose one of the two downloads:
 | [publicAddress-redux-v1.1.sit](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1) | You already have a working Mac OS 9 installation and want to add the BBS. |
 | [publicAddress-qemu-v1.1.zip](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/qemu-v1.1) | You want to start with the guest, BBS folders and receivers already set up. |
 
-The QEMU disk is a release attachment, not a file in `environment/` or in
-Git history. Its release notes identify the matching BBS release. Keep an
-untouched copy of the downloaded image and work from a separate copy.
-
-The distribution repository looks like this:
-
-```text
-release/                 Expanded BBS distribution, matching the StuffIt archive
-environment/             Launch, service, watchdog and receiver setup files
-    readme.md            What each environment component does and how to use it
-readme.md                Release overview and download choices
-running-your-bbs.md      This guide
-```
-
-The Pascal source and compiler tools remain in the development repository.
-The release tree is for installing and running the board. Classic Mac files
-need their resource forks and Finder information: use the StuffIt archive for
-installation. The expanded tree pairs data files with AppleDouble `._` files
-and a verification manifest; see [release/](release/readme.md). A plain Windows
-file copy is not a substitute for unpacking the archive on the Mac.
+Already running the prepared image? The ports are set. Jump ahead to
+[Make Your First Call](#make-your-first-call), then give the board a name under
+**Sysop > System Preferences**.
 
 ### Install into Your Own Guest
 
@@ -88,8 +68,9 @@ PublicAddress:
         ...other distribution files...
 ```
 
-Prod is the board your callers use. Dev is where you try changes first. Start
-with the same software in both, then configure their listening ports separately.
+Prod is where your callers land. Dev is where you can try a new welcome
+screen, move a menu around, and see what happens. Give each board its own
+port so you can call them both.
 
 ### Starting from the Prepared Image
 
@@ -107,8 +88,8 @@ runs at startup.
 
 ### Set the Telnet Ports
 
-There are two port numbers to keep straight: the socket Public Address listens
-on inside the Mac, and the port your terminal connects to on Windows.
+You'll see one port in Public Address and another in your terminal. QEMU
+passes the call from the Windows port to the Mac socket in this table.
 
 | Installation | Mac guest socket | Windows listening port | Build target |
 |--------------|------------------|------------------------|--------------|
@@ -143,19 +124,10 @@ you intend callers to reach.
 
 ### Make the Board Yours
 
-Use **Sysop > System Preferences** for the system settings and **Sysop > User
-List** to manage accounts. Check your board's name, sysop identity, new-user
-access and call limits. A clean release must not carry somebody else's users
-or passwords.
-
-At the Telnet `USERNAME` prompt, enter `NEW` to register your first caller.
-Complete the registration form, select ANSI if your terminal supports it, and
-set and verify a password. A clean installation assigns this caller user
-number 1. Prod and Dev have separate accounts; register in each copy.
-
-Use the guest's **Sysop > User List** to check your account's access and set
-the privileges you want. Do not assume that a particular name or user number
-automatically makes an account a sysop.
+Open **Sysop > System Preferences** and give the board a name. Set your
+sysop identity, new-user access and call limits while you're there.
+After your first call, open **Sysop > User List** to check your new account
+and give it the access you want.
 
 ### Make Your First Call
 
@@ -166,18 +138,22 @@ Create two entries in your ANSI-capable BBS terminal:
 | Public Address Prod | `127.0.0.1` | `2323` |
 | Public Address Dev | `127.0.0.1` | `5555` |
 
-Connect, wait for the login prompt, sign in, and reach the main menu. Check that
-text, colour and keyboard input look right. Log off with the board's Goodbye
-command and confirm the disconnect. Do this for each installation.
-
-An open TCP port is only the first check. Seeing the Public Address login
-prompt and completing a session tells you the guest application is working.
+1. Open Public Address on the Mac and connect your terminal.
+2. At `USERNAME`, type `NEW` and pick a handle. Answer the setup questions,
+   choose ANSI if your terminal supports it, and enter your password twice.
+   On a fresh board, that gives you user number 1. If the board asks for
+   feedback, you can leave a note or type `/ABORT` to move on.
+3. At the main menu, check that the colours look right and the keys do what
+   you expect. Press **G** for Goodbye and confirm.
+4. Call back and sign in with your new handle. When you're ready to try Dev,
+   start its application and register there too. Each board keeps its own
+   accounts.
 
 ## Setting Up the Services and Watchdog
 
-Get manual startup and both terminal connections working before adding automatic
-recovery. That gives you a known working setup to return to if a service setting
-is wrong.
+Once you can call both boards, you can leave Prod running while you get on
+with the rest of your day. Windows can start the Mac for you, and the
+watchdog can bring it back if the board stops answering.
 
 ### Let Prod Start with the Mac
 
@@ -239,8 +215,8 @@ and every minute. Its protected PowerShell script lives under
 `C:\Program Files\PublicAddressVM`. State and logs live under
 `C:\ProgramData\PublicAddressVM`.
 
-It checks the service, its QEMU process, and Prod's actual `USERNAME` prompt.
-It negotiates enough Telnet and ANSI to reach that prompt without logging in.
+It checks that QEMU is running and makes a short call to Prod. When it sees
+`USERNAME`, it hangs up. Your caller accounts and quotas stay out of it.
 
 | Observation | What happens |
 |-------------|--------------|
@@ -256,10 +232,9 @@ interrupts Dev and any active callers. There is no resident guest API in this
 setup that restarts just the BBS. Deployment receivers are separate tools and
 must stay out of Startup Items.
 
-The installer leaves recovery paused for its first acceptance test. Once
-normal startup works, enable monitoring and test both a missing QEMU process
-and a stopped Prod application. Verify the login prompt after recovery, not
-just the Windows service's Running status.
+The installer starts with recovery paused so you can make a call and check
+that the board is ready. When you test recovery, call in again after the
+restart and look for the login prompt.
 
 ### Allow an Unattended Restart
 
@@ -336,7 +311,8 @@ perform a cold boot before checking pointer alignment.
 
 ## Setting Up Your Build Environment
 
-You have a running board. Now you can start changing it.
+You've made a call. Now let's give the board something new to do. Pick one
+small change you can see from a terminal, then build it and try it on Dev.
 
 Clone the development repository on Windows and open its folder in VS Code:
 
@@ -374,18 +350,20 @@ The compiler packages classic Mac resources and code into MacBinary files.
 Use those packages and the receiver; dragging a Pascal source file into the
 guest's Modules folder does not install a runnable module.
 
-The Redux host displays **Public Address (2026) v1.1**. Its underlying host ABI
-is the recovered v1.0b4d6 baseline. Host release packaging uses
-`cross-build/host-release.json` and `build.ps1 Host`; it is separate from normal
-module compilation and deployment. See [Building and deploying](https://github.com/PublicAddressBBS/PublicAddressBBS-source/blob/main/docs/COMPILING.md)
-for the detailed commands.
+A module change is the quickest way to try an idea on the board. If you're
+working on the host application itself, the build guide has the separate
+host packaging steps. [Building and deploying](https://github.com/PublicAddressBBS/PublicAddressBBS-source/blob/main/docs/COMPILING.md#host-release)
 
 ## How to Deploy
 
 ### Prepare the Receivers Once
 
-Skip receiver creation if the prepared image already includes the matching
-applications. Otherwise generate the Dev receiver on Windows:
+The prepared image has **PA Module Receiver** and **PA Prod Receiver** on its
+desktop. For your own Mac, expand the supplied MacBinary applets. If you
+changed the Windows host address or deployment ports, generate a receiver
+that matches. [Receiver setup](environment/readme.md#deploying-modules)
+
+To generate the Dev receiver on Windows:
 
 ```powershell
 ./cross-build/Prepare-Guest.ps1 -Target local-dev
@@ -495,7 +473,3 @@ empty release tree.
 | Deployment stops with an error | Read `Deploy Receiver:receiver-error.txt` and `session.txt` in the guest. Resolve the cause before starting a new receiver session. |
 | VNC mouse does not line up | Check the guest tablet extension and QEMU USB tablet device, then cold boot. |
 | Guest waits at Disk First Aid after recovery | Review the General Controls disk-check setting and your unattended-startup policy. |
-
-Get one piece working at a time: guest boot, local BBS login, remote terminal,
-automatic startup, then recovery. Once those work, you have a board you can
-operate while you experiment in Dev.
