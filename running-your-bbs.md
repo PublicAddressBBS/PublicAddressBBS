@@ -145,11 +145,21 @@ beats trying to remember which port you dialled last time.
 
 ### Make the Board Yours
 
-You may have noticed `<Name of your BBS goes here>` when you called.
-That's text in **Files > ASCII Welcome** and **Files > ANSI Welcome**.
-Edit both copies on the board you're setting up, keeping the ANSI colour
-codes around the words you change. Call back to see how the name looks
-on an 80-column screen.
+If you fancy drawing your own welcome screen, look in the board's
+**Files** folder. Both downloads come with three designs. Each has a
+colour version for ANSI callers and a plain version of the same drawing.
+**WelcomeText** picks one at random from the right set on each call.
+
+To add your own pair, put **ANSI Welcome 4** and **ASCII Welcome 4** in
+**Files**. Use a space before the number and leave off the extension. The
+numbers can have gaps. The plain screens use IBM PC (CP437) block characters,
+so use that encoding if you edit them on a modern computer. If you've
+chosen your own welcome filenames in the module preferences, add the
+numbers to those names in the same folder.
+
+If you'd prefer one greeting every time, move the numbered files out of
+**Files** and edit **ANSI Welcome** and **ASCII Welcome**. The board uses
+the unnumbered file whenever it finds no numbered screens for that mode.
 
 Under **Sysop > System Preferences**, check the settings your callers
 will start with, including access and call limits. Open **Sysop > User List**, find the handle

@@ -16,10 +16,10 @@ for the modules if you want to see how a part of it works.
 
 On the prepared Mac, **Prod** is the board that opens at startup. Give it a
 moment, set your ANSI terminal to Telnet, and call `127.0.0.1` on port
-`2323`. When the welcome screen says `<Name of your BBS goes here>`, you're
-in the right place. You can replace that line in the welcome files once
-you've settled on a name. For now, enter `NEW` at the login prompt and
-pick yourself a handle.
+`2323`. You'll see one of three Public Address welcome screens before the
+board asks for your name. Enter `NEW` and pick yourself a handle. Once
+you've settled on a name for the board, you can put your own artwork in
+the rotation.
 
 The operator's guide takes you through that first call, naming the board,
 and getting back to the Mac desktop once it's running in the background.

@@ -1,10 +1,10 @@
 # Inside the StuffIt archive
 
-This is the expanded Public Address Redux distribution. If you'd like to
-know what a caller sees at login, start with `files/Files/ASCII Welcome`.
-The board reads that text from disk, so you can give callers a different
-greeting without writing a line of Pascal. Its colour counterpart is
-`ANSI Welcome` in the same folder.
+This is the expanded Public Address Redux distribution. For a look at
+the login artwork, open `files/Files/ANSI Welcome 1` in a
+CP437 ANSI viewer. Each numbered screen has a plain-text partner for
+callers without ANSI. The unnumbered `ANSI Welcome` and `ASCII Welcome`
+files hold the board's fallback greetings. [Changing the welcome screens](../running-your-bbs.md#make-the-board-yours)
 
 To install the board, open the StuffIt download inside Mac OS 9. StuffIt
 puts the application, its modules, and the files they expect back together
