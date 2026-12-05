@@ -2,7 +2,7 @@
 
 We started where you will, with an empty caller list and a terminal ready
 to call in. We made a new account on Prod and Dev, logged off, and called
-back on both. The Redux welcome and main menu came up in ANSI colour.
+back on both. The welcome screen and main menu came up in ANSI colour.
 
 We installed the StuffIt download on a separate Mac OS 9 guest and made
 the same first call there. The archive opens with StuffIt Expander and

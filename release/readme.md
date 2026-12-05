@@ -1,6 +1,6 @@
 # Inside the StuffIt archive
 
-This is the expanded Public Address Redux distribution. For a look at
+This is the expanded Public Address 1.1 distribution. For a look at
 the login artwork, open `files/Files/ANSI Welcome 1` in a
 CP437 ANSI viewer. Each numbered screen has a plain-text partner for
 callers without ANSI. The unnumbered `ANSI Welcome` and `ASCII Welcome`
@@ -8,7 +8,7 @@ files hold the board's fallback greetings. [Changing the welcome screens](../run
 
 To install the board, open the StuffIt download inside Mac OS 9. StuffIt
 puts the application, its modules, and the files they expect back together
-with their Mac names and icons. [Public Address Redux v1.1](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1)
+with their Mac names and icons. [Public Address 1.1 StuffIt archive](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1)
 
 ## Reading this directory
 

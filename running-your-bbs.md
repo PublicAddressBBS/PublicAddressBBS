@@ -28,7 +28,7 @@ still using the old one on Prod.
 ### Choose Your Starting Point
 
 If you already have a networked Mac OS 9 guest, get the StuffIt archive
-and follow the Finder instructions below. [Public Address Redux v1.1](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1)
+and follow the Finder instructions below. [Public Address 1.1 StuffIt archive](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1)
 
 If you're starting from Windows, get the prepared Mac OS 9 disk and skip
 ahead to [Starting from the Prepared Image](#starting-from-the-prepared-image).
@@ -37,7 +37,7 @@ The BBS, its Telnet ports and both deployment receivers are already set up.
 
 ### Install into Your Own Guest
 
-Transfer `publicAddress-redux-v1.1.sit` to the Mac and open it there with
+Transfer the StuffIt archive to the Mac and open it there with
 StuffIt Expander. Classic Mac applications keep part of their contents in
 a resource fork, which StuffIt restores when it unpacks the archive.
 

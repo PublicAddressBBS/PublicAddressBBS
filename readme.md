@@ -1,17 +1,23 @@
-# Public Address BBS
+# Public Address 1.1 (Preservation of Apple 68k/Classic)
 
 Public Address is Colen Garoutte-Carson's bulletin board system for the
 classic Macintosh. The sysop has a Mac desktop full of windows for ports,
 callers, and preferences. Callers get a terminal where they can read the
-news, trade files, leave mail, or pull the sysop into a chat. With Redux
-you can run that board under Mac OS 9 again, and there's Pascal source
-for the modules if you want to see how a part of it works.
+news, trade files, leave mail, or pull the sysop into a chat.
+
+Public Address 1.1 brings the last recovered classic release, **v1.0b4d6**,
+back into service under Mac OS 9. The modules have Pascal source again,
+including the ones that survived only in compiled form. In 1.1 we added
+`/help` to ChatRoom and gave the board a choice of welcome screens. The
+ANSI main menu now shows the keys for ChatRoom, Hier Browser and Feedback.
+You can read about both 1.1 and its successor, Public Address 2.0, at the
+[Public Address project](https://github.com/PublicAddressBBS).
 
 ## Pick a download
 
 | What you've got | What to download |
 | --- | --- |
-| A working Mac OS 9 installation | Open [Public Address Redux v1.1](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1) with StuffIt Expander on the Mac. It contains the BBS, modules, drivers, and transfer protocols. |
+| A working Mac OS 9 installation | Open the [Public Address 1.1 StuffIt archive](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/redux-v1.1) with StuffIt Expander on the Mac. It contains the BBS, modules, drivers, and transfer protocols. |
 | A Windows PC | Get the [QEMU environment](https://github.com/PublicAddressBBS/PublicAddressBBS/releases/tag/qemu-v1.1). The disk already has Mac OS 9 and two copies of the board. You'll need QEMU for Windows to boot it. |
 
 On the prepared Mac, **Prod** is the board that opens at startup. Give it a

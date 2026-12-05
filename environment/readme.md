@@ -98,7 +98,7 @@ generate the matching receiver with `Prepare-Guest.ps1`.
 Deploy pauses the watchdog while a local installation is underway. For a
 custom service name, set `watchdogDirectory` on the corresponding build
 targets to the service's runtime directory, for example
-`%ProgramData%\PAReduxTest`. That way Deploy pauses the Mac you're working on.
+`%ProgramData%\PATest`. That way Deploy pauses the Mac you're working on.
 
 ## What's in this directory
 
